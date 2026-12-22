@@ -119,7 +119,7 @@ dialog .hd{display:flex;gap:16px;align-items:center;margin-bottom:14px}dialog h2
 <section class="w wall">
 <h2>All 184 souvenirs</h2>
 <div class="bar"><div class="seg" id="view"><button data-v="m"></button><button data-v="g"></button><button data-v="a">All</button></div>
-<input id="q" type="search" placeholder="Souvenir or hero" aria-label="Search by souvenir or hero"><button class="b" id="quick"></button><button class="b" data-imp>Import screenshot</button></div>
+<input id="q" type="search" placeholder="Souvenir or hero" aria-label="Search by souvenir or hero"><button class="b" id="quick"></button><button class="b" data-imp>Import screenshot</button><button class="b" id="clr">Clear all collected</button></div>
 <p id="qh"></p>
 <div id="grid"></div>
 </section>
@@ -127,6 +127,7 @@ dialog .hd{display:flex;gap:16px;align-items:center;margin-bottom:14px}dialog h2
 <footer class="w"><p>Your ticks are saved in this browser only, so they won't follow you to another device, and clearing site data erases them. Hero pools come from the game files as of 22 December 2026. Chances assume the opening offer has one card from each pool and that every souvenir in a pool is equally likely. Valve hasn't published the real odds, so treat them as estimates.</p><p style="margin-top:10px">Unofficial fan tool, not affiliated with Valve. Dota 2 names and images belong to Valve Corporation. Icons and souvenir data from <a href="https://github.com/highestop/dota2-midway-of-madness" style="color:inherit">highestop/dota2-midway-of-madness</a>.</p></footer>
 <dialog id="dlg" aria-labelledby="dn"><div class="hd"><span class="ic" id="di" style="--s:76px"></span><div><h2 id="dn"></h2><p id="dk"></p></div></div><p><b id="dw"></b></p><div id="dh"></div><div class="act"><button class="b go" id="dt"></button><button class="b" id="dx">Close</button></div></dialog>
 <dialog id="imp" aria-labelledby="ih"><h2 id="ih">Import a screenshot</h2><div id="ib" aria-live="polite"></div><input type="file" id="if" accept="image/*" multiple hidden><div class="act"><button class="b go" id="ia" hidden></button><button class="b go" id="ip">Choose screenshot</button><button class="b" id="ix">Cancel</button></div></dialog>
+<dialog id="cl" aria-labelledby="ch"><h2 id="ch"></h2><p id="cp" style="margin:12px 0 18px"></p><div class="act"><button class="b" id="cx">Keep my ticks</button><button class="b go" id="cy"></button></div></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button class="b" id="undo">Undo</button></div>
 
 <script src="scan.js"></script>
@@ -384,6 +385,7 @@ function draw(){
   wall(have);
 }
 function wall(have){
+  $('clr').hidden=!have;
   $('quick').textContent=st.quick?'Done ticking':'Tick several';
   $('qh').textContent=st.quick?'Tap each souvenir you have. Tap again to untick it.':'Tap a souvenir to see which heroes can be offered it.';
   const [m,g]=$('view').children; m.textContent=`Missing ${184-have}`; g.textContent=`Collected ${have}`;
@@ -411,6 +413,9 @@ function pick(n,up){st.hero=n;keep();draw();if(up)document.querySelector('.booth
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return; const d=b.dataset;
   if('imp' in d)importer();
+  else if(b.id==='clr')askClear(1);
+  else if(b.id==='cx')$('cl').close();
+  else if(b.id==='cy'){if(d.step==='1')askClear(2);else clearAll()}
   else if(b.id==='ip'){$('if').value='';$('if').click()}
   else if(b.id==='ix')$('imp').close();
   else if(b.id==='ia')useImport();
@@ -426,6 +431,16 @@ document.addEventListener('click',e=>{
   else if(d.h){const m=$('dlg').open;if(m)$('dlg').close();pick(d.h,m||innerWidth<1000)}
   else if(d.v){st.view=d.v;keep();draw()}
 });
+// Clearing asks twice. Focus starts on the safe button each time, so holding Enter can't clear.
+function askClear(step){
+  const n=S.filter((_,i)=>got(i)).length,what=n===1?'1 souvenir':n+' souvenirs';
+  $('ch').textContent=step===1?'Clear all collected?':'Are you sure?';
+  $('cp').textContent=step===1?`This marks ${n===1?'your 1 collected souvenir':`all ${n} of your collected souvenirs`} as missing. Heroes you marked as not unlocked stay that way.`:`Last check: ${what} will be cleared from this browser.`;
+  $('cy').textContent=step===1?'Continue':`Yes, clear ${what}`; $('cy').dataset.step=step;
+  if(!$('cl').open)$('cl').showModal(); $('cx').focus();
+}
+function clearAll(){const L=S.map((_,i)=>i).filter(got);last=L.map(i=>['s/'+S[i][0],true]);st.hero=null;st.view='a';putAll(L.map(i=>['s/'+S[i][0],false]));$('cl').close();toast(L.length===1?'1 souvenir cleared':L.length+' souvenirs cleared')}
+
 // Import: read screenshots, show what was found, and change ticks only once the visitor agrees.
 // It only ever adds ticks, so an old or partial screenshot can't remove any.
 let seen=new Map(), job=0;
@@ -461,7 +476,7 @@ function useImport(){const L=picked();last=L.map(i=>['s/'+S[i][0],got(i)]);st.he
 $('ib').onchange=count;
 $('if').onchange=e=>{if(e.target.files.length)readFiles([...e.target.files])};
 $('imp').addEventListener('close',()=>job++);
-addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]].filter(f=>f.type.startsWith('image/'));if(f.length&&!$('dlg').open){e.preventDefault();readFiles(f)}});
+addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]].filter(f=>f.type.startsWith('image/'));if(f.length&&!$('dlg').open&&!$('cl').open){e.preventDefault();readFiles(f)}});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('sort').onchange=e=>{st.sort=e.target.value;keep();draw()};
 $('q').oninput=e=>{st.q=e.target.value;wall(S.filter((_,i)=>got(i)).length)};
