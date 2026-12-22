@@ -76,7 +76,7 @@ select,input{min-height:44px;background:var(--bg);border:2px solid var(--line);b
 <main>
 <section class="booth"><div class="w top">
 <div>
-<div class="off-h"><div><h2 id="hn"></h2><p id="why"></p><button id="nx"></button></div><button class="b" id="lock"></button></div>
+<div class="off-h"><div><h2 id="hn"></h2><p id="why"></p><button id="nx"></button></div><button class="b" id="imp0" data-imp>Import screenshot</button><button class="b" id="lock"></button></div>
 <div class="cards" id="cards"></div>
 <p class="hint">Tap a souvenir once you've collected it. It only counts after you beat the first boss that run.</p>
 </div>
@@ -108,21 +108,28 @@ dialog .hd{display:flex;gap:16px;align-items:center;margin-bottom:14px}dialog h2
 #dh button{min-height:44px;padding:8px 12px;border-radius:6px;background:#e5d0ad;font-weight:700}#dh button:hover{background:#d8bd92}
 .act{display:flex;flex-wrap:wrap;gap:10px}.act .b{border-color:var(--ink)}.act .b:hover{background:var(--ink);color:var(--bone)}
 .act .go{background:#a51d2e;border-color:#a51d2e;color:#fff}dialog :focus-visible{outline-color:#a51d2e}
+#imp{width:min(620px,calc(100vw - 32px))}#imp p{margin:0 0 12px}#imp h2{margin-bottom:12px}
+#imp .act{margin-top:18px}#imp h3{font:800 17px/1.2 "Alegreya Sans",system-ui,sans-serif;margin:16px 0 4px}
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px;max-height:38vh;overflow-y:auto;padding:3px}
+.pk label{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;padding:8px 4px;border-radius:6px;text-align:center;font-size:14px;font-weight:700;line-height:1.15;cursor:pointer}
+.pk label:hover{background:#e5d0ad}.pk input{position:absolute;top:4px;right:4px;width:20px;height:20px;min-height:0;margin:0;accent-color:#a51d2e}
 #toast{position:fixed;inset:auto 16px 16px;margin-inline:auto;max-width:460px;display:flex;align-items:center;gap:14px;justify-content:space-between;background:var(--mint);color:#0d2a22;padding:8px 8px 8px 18px;border-radius:8px;font-weight:700;box-shadow:0 6px 24px #0008}
 #toast[hidden]{display:none}#toast button{border-color:#0d2a22}#toast button:hover{background:#0d2a22;color:var(--mint)}
 </style>
 <section class="w wall">
 <h2>All 184 souvenirs</h2>
 <div class="bar"><div class="seg" id="view"><button data-v="m"></button><button data-v="g"></button><button data-v="a">All</button></div>
-<input id="q" type="search" placeholder="Souvenir or hero" aria-label="Search by souvenir or hero"><button class="b" id="quick"></button></div>
+<input id="q" type="search" placeholder="Souvenir or hero" aria-label="Search by souvenir or hero"><button class="b" id="quick"></button><button class="b" data-imp>Import screenshot</button></div>
 <p id="qh"></p>
 <div id="grid"></div>
 </section>
 </main>
 <footer class="w"><p>Your ticks are saved in this browser only, so they won't follow you to another device, and clearing site data erases them. Hero pools come from the game files as of 22 December 2026. Chances assume the opening offer has one card from each pool and that every souvenir in a pool is equally likely. Valve hasn't published the real odds, so treat them as estimates.</p><p style="margin-top:10px">Unofficial fan tool, not affiliated with Valve. Dota 2 names and images belong to Valve Corporation. Icons and souvenir data from <a href="https://github.com/highestop/dota2-midway-of-madness" style="color:inherit">highestop/dota2-midway-of-madness</a>.</p></footer>
 <dialog id="dlg" aria-labelledby="dn"><div class="hd"><span class="ic" id="di" style="--s:76px"></span><div><h2 id="dn"></h2><p id="dk"></p></div></div><p><b id="dw"></b></p><div id="dh"></div><div class="act"><button class="b go" id="dt"></button><button class="b" id="dx">Close</button></div></dialog>
+<dialog id="imp" aria-labelledby="ih"><h2 id="ih">Import a screenshot</h2><div id="ib" aria-live="polite"></div><input type="file" id="if" accept="image/*" multiple hidden><div class="act"><button class="b go" id="ia" hidden></button><button class="b go" id="ip">Choose screenshot</button><button class="b" id="ix">Cancel</button></div></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button class="b" id="undo">Undo</button></div>
 
+<script src="scan.js"></script>
 <script>
 {
 // Souvenirs in sprite order: [id, name]
@@ -366,11 +373,11 @@ function draw(){
   const have=S.filter((_,i)=>got(i)).length;
   $('n').textContent=have+' of 184'; $('bar').style.width=have/1.84+'%';
   $('hn').textContent=x.h===best.h&&best.l&&have?`Play ${name} next`:name;
-  $('why').textContent=!have?'Tick the souvenirs you already have in the list below, and this will show the best hero to play next.':!x.l?'You already have every souvenir this hero can be offered.'
+  $('why').textContent=!have?'Import a screenshot of your souvenir page, or tick what you have in the list below. This will then show the best hero to play next.':!x.l?'You already have every souvenir this hero can be offered.'
     :ex.c===1?`You have none of this hero's ${ex.n} exclusives, so the exclusive card should always be new. ${x.l} souvenirs left to find here.`
     :`${pct(x.c)} chance that at least one opening card is new. ${x.l} souvenir${x.l>1?'s':''} left to find here.`;
-  $('nx').hidden=have&&(x.h===best.h||!best.l); $('nx').dataset.go=have?'':'1'; $('nx').dataset.h=best.h[0]; $('nx').textContent=have?`Best next pick: ${best.h[0]}, ${pct(best.c)}`:'Go to the list';
-  $('lock').textContent=locked(x.h)?"I've unlocked this hero":"I don't have this hero"; $('lock').hidden=!!x.h[1]; $('lock').dataset.h=name;
+  $('imp0').hidden=!!have; $('nx').hidden=have&&(x.h===best.h||!best.l); $('nx').dataset.go=have?'':'1'; $('nx').dataset.h=best.h[0]; $('nx').textContent=have?`Best next pick: ${best.h[0]}, ${pct(best.c)}`:'Go to the list';
+  $('lock').textContent=locked(x.h)?"I've unlocked this hero":"I don't have this hero"; $('lock').hidden=!!x.h[1]||!have&&!cur&&!H.some(locked); $('lock').dataset.h=name;
   $('cards').innerHTML=x.p.map((p,k)=>`<article class="card"><header><h3>${POOL[k]} card</h3><strong>${pct(p.c)}</strong><small>${p.m.length} of ${p.n} would be new</small></header>${p.m.map(i=>`<button class="pick" data-got="${i}">${icon(i,46)}<span>${S[i][1]}</span></button>`).join('')||'<p class="none">Nothing new on this card.</p>'}</article>`).join('');
   $('rank').className=st.all?'all':''; $('more').textContent=st.all?'Show fewer':'Show all 31';
   $('rank').innerHTML=ranked(st.sort).map(r=>`<li><button data-h="${r.h[0].replace('&','&amp;')}" aria-pressed="${r.h===x.h}"><span>${r.h[0].replace('&','&amp;')}</span>${locked(r.h)?'<span class="lk">Not unlocked</span>':`<span>${st.sort==='c'?pct(r.c):r.l+' missing'}</span>`}<i><u style="width:${locked(r.h)?0:st.sort==='c'?r.c*100:r.l/10*100}%"></u></i></button></li>`).join('');
@@ -394,26 +401,67 @@ function open(i){
   $('dt').textContent=g?'Mark as missing':'Mark as collected'; $('dt').dataset.i=i; $('dlg').showModal();
 }
 
-function put(k,v){local[k]=v;keep();draw()}
+function putAll(a){for(const[k,v]of a)local[k]=v;keep();draw()}
+function put(k,v){putAll([[k,v]])}
 const note=t=>$('save').textContent=t;
-function tick(i,v){const p=got(i);last=['s/'+S[i][0],p];put('s/'+S[i][0],v);toast(`${S[i][1]} ${v?'collected':'back to missing'}`)}
+function tick(i,v){const p=got(i);last=[['s/'+S[i][0],p]];put('s/'+S[i][0],v);toast(`${S[i][1]} ${v?'collected':'back to missing'}`)}
 function toast(t){$('tt').textContent=t;$('toast').hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>$('toast').hidden=true,9000)}
 function pick(n,up){st.hero=n;keep();draw();if(up)document.querySelector('.booth').scrollIntoView({block:'start'})}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return; const d=b.dataset;
-  if(d.go)document.querySelector('.wall').scrollIntoView({block:'start'});
+  if('imp' in d)importer();
+  else if(b.id==='ip'){$('if').value='';$('if').click()}
+  else if(b.id==='ix')$('imp').close();
+  else if(b.id==='ia')useImport();
+  else if(d.go)document.querySelector('.wall').scrollIntoView({block:'start'});
   else if(d.got){st.hero=$('lock').dataset.h;tick(+d.got,true)}
   else if(b.id==='quick'){st.quick=!st.quick;keep();draw()}
   else if(d.i&&b.id!=='dt'){if(st.quick){tick(+d.i,!got(+d.i));document.querySelector(`#grid [data-i="${d.i}"]`)?.focus({preventScroll:true})}else open(+d.i)}
   else if(b.id==='dt'){$('dlg').close();tick(+d.i,!got(+d.i))}
   else if(b.id==='dx')$('dlg').close();
-  else if(b.id==='undo'){$('toast').hidden=true;if(last)put(...last);last=null}
+  else if(b.id==='undo'){$('toast').hidden=true;if(last)putAll(last);last=null}
   else if(b.id==='more'){st.all=!st.all;keep();draw()}
-  else if(b.id==='lock'){const h=H.find(h=>h[0]===d.h),v=!locked(h),k='h/'+slug(d.h);last=[k,!v];if(v)st.hero=null;put(k,v);toast(v?`${d.h} moved to the end of the list`:`${d.h} is back in the ranking`)}
+  else if(b.id==='lock'){const h=H.find(h=>h[0]===d.h),v=!locked(h),k='h/'+slug(d.h);last=[[k,!v]];if(v)st.hero=null;put(k,v);toast(v?`${d.h} moved to the end of the list`:`${d.h} is back in the ranking`)}
   else if(d.h){const m=$('dlg').open;if(m)$('dlg').close();pick(d.h,m||innerWidth<1000)}
   else if(d.v){st.view=d.v;keep();draw()}
 });
+// Import: read screenshots, show what was found, and change ticks only once the visitor agrees.
+// It only ever adds ticks, so an old or partial screenshot can't remove any.
+let seen=new Map(), job=0;
+const HELP=`<p>Open your souvenir collection in Dota 2, take a screenshot and choose it here. You can also paste it with Ctrl+V.</p><p>If the page scrolls, choose several screenshots together. Use real screenshots, not photos of the screen.</p><p>The picture is read in your browser and isn't uploaded.</p>`;
+function importer(){job++;seen=new Map();$('ib').innerHTML=HELP;$('ia').hidden=true;$('ip').textContent='Choose screenshot';$('ip').className='b go';if(!$('imp').open)$('imp').showModal()}
+async function readFiles(files){
+  importer();const me=job;$('ib').innerHTML='<p>Reading your screenshot…</p>';let bad=0;
+  await new Promise(f=>setTimeout(f,50));
+  try{const sheet=new Image();sheet.src='souvenirs.webp';await sheet.decode();
+    for(const f of files){const u=URL.createObjectURL(f);
+      try{const im=new Image();im.src=u;await im.decode();if(me!==job)return;const r=scan(im,sheet,S.map(s=>s[0]));if(!r.length)bad++;
+        for(const x of r){const o=seen.get(x.i);if(!o||(x.sure&&!o.sure)||(x.sure===o.sure&&x.on))seen.set(x.i,x)}}
+      catch{bad++}finally{URL.revokeObjectURL(u)}}
+  }catch{bad=files.length}
+  if(me===job)review(bad);
+}
+function review(bad){
+  const all=[...seen.values()],on=all.filter(x=>x.on&&x.sure),add=on.filter(x=>!got(x.i)),ask=all.filter(x=>!x.sure&&!got(x.i)),kept=all.filter(x=>!x.on&&x.sure&&got(x.i)).length;
+  $('ip').textContent='Choose another';
+  const fail="Couldn't find souvenirs in "; const few=n=>n+(n===1?' souvenir':' souvenirs');
+  if(!all.length){$('ib').innerHTML=`<p><b>${fail}${bad>1?'those pictures':'that picture'}.</b></p><p>Use a full-size screenshot of the souvenir page, with whole round icons showing. Small or resized pictures can be too blurry to read.</p>`;return}
+  const box=(L,c)=>`<div class="pk">${L.map(x=>`<label><input type="checkbox" value="${x.i}"${c?' checked':''}>${icon(x.i,48)}<span>${S[x.i][1]}</span></label>`).join('')}</div>`;
+  $('ib').innerHTML=`<p><b>Read ${few(all.length)}: ${on.length} collected${ask.length?`, ${ask.length} to check`:''}.</b>${all.length<184?` ${184-all.length} weren't in the picture or couldn't be read.`:''}</p>`
+    +(bad?`<p>${fail}${bad} of the pictures.</p>`:'')
+    +(kept?`<p>${few(kept)} you ticked here ${kept===1?'looks':'look'} missing in the screenshot. ${kept===1?'It stays':'They stay'} ticked.</p>`:'')
+    +(add.length?`<h3>New ticks. Clear any that are wrong.</h3>${box(add,true)}`:ask.length?'':'<p>Everything collected in it is already ticked here.</p>')
+    +(ask.length?`<h3>Not sure about these. Check the ones you have.</h3>${box(ask,false)}`:'');
+  $('ip').className='b'; count();
+}
+const picked=()=>[...$('ib').querySelectorAll('input:checked')].map(x=>+x.value);
+function count(){const n=picked().length;$('ia').hidden=!n;$('ia').textContent=n===1?'Tick 1 souvenir':`Tick ${n} souvenirs`}
+function useImport(){const L=picked();last=L.map(i=>['s/'+S[i][0],got(i)]);st.hero=null;st.quick=false;st.view='m';putAll(L.map(i=>['s/'+S[i][0],true]));$('imp').close();toast(L.length===1?'1 souvenir ticked':L.length+' souvenirs ticked')}
+$('ib').onchange=count;
+$('if').onchange=e=>{if(e.target.files.length)readFiles([...e.target.files])};
+$('imp').addEventListener('close',()=>job++);
+addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]].filter(f=>f.type.startsWith('image/'));if(f.length&&!$('dlg').open){e.preventDefault();readFiles(f)}});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('sort').onchange=e=>{st.sort=e.target.value;keep();draw()};
 $('q').oninput=e=>{st.q=e.target.value;wall(S.filter((_,i)=>got(i)).length)};
