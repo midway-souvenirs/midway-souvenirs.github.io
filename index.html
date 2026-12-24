@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Midway of Madness souvenir tracker</title>
-<meta name="description" content="Tick off your Dota 2 Midway of Madness souvenirs and see which hero gives the best chance of a new one.">
+<title>Midway of Madness tracker: souvenirs and items</title>
+<meta name="description" content="Tick off your Dota 2 Midway of Madness souvenirs, see which hero gives the best chance of a new one, and look up item win rates for every hero.">
 <meta property="og:title" content="Midway of Madness souvenir tracker">
-<meta property="og:description" content="Tick off your souvenirs and see which hero to play next.">
+<meta property="og:description" content="Tick off your souvenirs, see which hero to play next, and look up item win rates.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎟️%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
@@ -34,7 +34,8 @@ header h1{font-size:24px}
 #save{font-size:15px;color:var(--dim)}
 </style>
 <header><div class="awn"></div><div class="w">
-<h1>Souvenir tracker</h1>
+<h1>Midway tracker</h1>
+<nav id="tabs" aria-label="Pages"><button data-t="s">Souvenirs</button><button data-t="i">Items</button></nav>
 <div class="tot"><span id="n"></span><i><b id="bar"></b></i></div>
 <span id="save" role="status"></span>
 </div></header>
@@ -73,7 +74,7 @@ select,input{min-height:44px;background:var(--bg);border:2px solid var(--line);b
 #rank .lk{color:var(--dim);font-weight:500}
 @media(max-width:999px){#rank:not(.all) li:nth-child(n+7){display:none}#more{margin-top:10px;align-self:start}}
 </style>
-<main>
+<main id="tab-s">
 <section class="booth"><div class="w top">
 <div>
 <div class="off-h"><div><h2 id="hn"></h2><p id="why"></p><button id="nx"></button></div><button class="b" id="imp0" data-imp>Import screenshot</button><button class="b" id="lock"></button></div>
@@ -123,8 +124,57 @@ dialog .hd{display:flex;gap:16px;align-items:center;margin-bottom:14px}dialog h2
 <p id="qh"></p>
 <div id="grid"></div>
 </section>
-</main>
 <footer class="w"><p>Your ticks are saved in this browser only, so they won't follow you to another device, and clearing site data erases them. Hero pools come from the game files as of 22 December 2026. Chances assume the opening offer has one card from each pool and that every souvenir in a pool is equally likely. Valve hasn't published the real odds, so treat them as estimates.</p><p style="margin-top:10px">Unofficial fan tool, not affiliated with Valve. Dota 2 names and images belong to Valve Corporation. Icons and souvenir data from <a href="https://github.com/highestop/dota2-midway-of-madness" style="color:inherit">highestop/dota2-midway-of-madness</a>.</p></footer>
+</main>
+
+<style>
+#tabs{display:flex;border:2px solid var(--line);border-radius:6px;overflow:hidden}
+#tabs button{min-height:44px;padding:8px 18px;font-weight:700}#tabs button:hover{background:var(--booth)}
+#tabs [aria-current]{background:var(--bone)!important;color:var(--ink)}#tabs button:focus-visible{outline-offset:-4px}
+.face{display:block;width:100%;aspect-ratio:16/9;background:url(heroes.webp) var(--x) var(--y)/800% 400%}
+.it{display:block;flex:none;width:55px;aspect-ratio:88/64;border-radius:4px;background:url(items.webp) var(--x) var(--y)/1200% 1000%}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:18px}
+.find h2{font-size:28px;flex:1 1 100%}#hq{flex:0 1 320px}#hs{color:var(--mint);font-weight:700}
+#pick{display:grid;gap:16px 28px}@media(min-width:900px){#pick{grid-template-columns:1fr 1fr}}
+#pick h3{font:800 15px/1 "Alegreya Sans",system-ui,sans-serif;margin-bottom:8px;color:var(--dim)}
+#pick h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c)}
+.strength{--c:#e0503a}.agility{--c:#5cc46a}.intellect{--c:#4fa9e6}.all{--c:#c78be0}
+#pick div div{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+#pick button{padding:0;border-radius:6px;overflow:hidden;background:var(--bg);font-size:13px;font-weight:700;line-height:1.1;text-align:center;transition:opacity .12s}
+#pick button span:last-child{display:grid;place-items:center;min-height:34px;padding:3px}
+#pick button:hover{background:#5d2433}#pick .dim{opacity:.18}
+#pick [aria-pressed=true]{background:var(--bone);color:var(--ink)}
+#pick .hit{outline:3px solid var(--mint);outline-offset:2px}
+#itab th:nth-child(3){max-width:150px}#ires{padding-block:30px 20px;scroll-margin-top:8px}#ihn{font-size:clamp(30px,5vw,46px)}#iwhy{margin-top:8px;max-width:64ch;font-size:18px}
+#ires .card{-webkit-mask:none;mask:none}#ires .card header{height:auto;padding-bottom:12px}#ires .card header small{font-size:15px;margin-top:4px;line-height:1.2}
+.tk{display:flex;align-items:center;gap:10px;padding:6px 0;font-weight:700;line-height:1.15}.tk span:nth-child(2){flex:1}.tk small{font-weight:500}.tk b{font-weight:800;font-size:19px;color:#a51d2e;font-variant-numeric:lining-nums tabular-nums}
+.tk b.eq{color:#7d5f58}
+.ih{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:34px 0 12px}.ih h2{font-size:26px}
+#isort{flex-wrap:wrap}
+#itab{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
+#itab th,#itab td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-weight:700}
+#itab th:first-child{text-align:left;padding-left:0}#itab thead th{color:var(--dim);font-size:15px;vertical-align:bottom;line-height:1.2}
+#itab small{display:block;font-size:14px;font-weight:500;color:var(--dim);line-height:1.25}#itab em{font:700 13px/1 "Alegreya Sans",sans-serif;color:var(--ink);background:#e3b04b;border-radius:3px;padding:1px 5px;white-space:nowrap}
+#itab .nm{display:flex;align-items:center;gap:12px;line-height:1.2}
+#itab .up{color:var(--mint)}#itab .dn{color:#ff9a8c}#itab .eq{color:var(--dim)}#itab .m{display:none}
+@media(max-width:620px){#itab .d{display:none}#itab .m{display:block}#itab th,#itab td{padding-inline:6px}.it{width:44px}.seg#isort button{padding:8px 10px}}
+#ifew{margin-top:16px;color:var(--dim);max-width:80ch}
+</style>
+<main id="tab-i" hidden>
+<section class="booth"><div class="w">
+<div class="find"><h2>Pick a hero</h2><input id="hq" type="search" placeholder="Just start typing, like sb or kotl" aria-label="Search heroes" autocomplete="off" spellcheck="false" enterkeyhint="go"><span id="hs" role="status"></span></div>
+<div id="pick"></div>
+</div></section>
+<section class="w" id="ires" hidden>
+<div class="off-h"><h2 id="ihn"></h2><button class="b" id="ichg">Change hero</button></div><p id="iwhy"></p>
+<div class="cards" id="itop"></div>
+<div class="ih"><h2>All rated items</h2><div class="seg" id="isort" role="group" aria-label="Sort items by"></div></div>
+<table id="itab"><thead><tr><th scope="col">Item</th><th scope="col">Win rate</th><th scope="col">Points above runs with similar spending</th><th scope="col" class="d">In runs</th><th scope="col" class="d">Price</th></tr></thead><tbody id="irows"></tbody></table>
+<p id="ifew"></p>
+</section>
+<footer class="w"><p><b>How to read this.</b> Expensive items have high win rates partly because winning teams have more gold. "Points above runs with similar spending" corrects for that: +5 means the hero won 5 percentage points more often with the item than in runs where the hero's items cost about the same in total. Small samples are pulled toward zero, and "Could be luck" means the gap is too small to trust. These are patterns, not proof that an item causes wins.</p>
+<p style="margin-top:10px">Counted from 41,856 public runs on 12 December 2026, all difficulties mixed, because the match data doesn't show difficulty. Item prices are from the game files of 22 December 2026, before shop discounts, and haven't changed since those runs. Run data from the Steam Web API, collected by <a href="https://github.com/qiwiqiki/midway-stats-collector" style="color:inherit">MidwayWiki</a>. Unofficial fan tool, not affiliated with Valve. Dota 2 names and images belong to Valve Corporation.</p></footer>
+</main>
 <dialog id="dlg" aria-labelledby="dn"><div class="hd"><span class="ic" id="di" style="--s:76px"></span><div><h2 id="dn"></h2><p id="dk"></p></div></div><p><b id="dw"></b></p><div id="dh"></div><div class="act"><button class="b go" id="dt"></button><button class="b" id="dx">Close</button></div></dialog>
 <dialog id="imp" aria-labelledby="ih"><h2 id="ih">Import a screenshot</h2><div id="ib" aria-live="polite"></div><input type="file" id="if" accept="image/*" multiple hidden><div class="act"><button class="b go" id="ia" hidden></button><button class="b go" id="ip">Choose screenshot</button><button class="b" id="ix">Cancel</button></div></dialog>
 <dialog id="cl" aria-labelledby="ch"><h2 id="ch"></h2><p id="cp" style="margin:12px 0 18px"></p><div class="act"><button class="b" id="cx">Keep my ticks</button><button class="b go" id="cy"></button></div></dialog>
@@ -487,4 +537,6 @@ $('sort').value=st.sort;
 keep();draw();
 }
 </script>
+<script src="items-data.js"></script>
+<script src="items.js"></script>
 </body></html>
