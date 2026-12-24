@@ -1,0 +1,512 @@
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=10>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=7>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=7>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=10>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=10>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=7>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=7>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=12>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=7>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=10>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=13>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=10>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=12>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=11>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=12>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=12>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=14>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=12>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=14>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=12>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=10>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=12>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=7>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=7>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=10>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+OpenDota answered 429, waiting
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=11>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=4>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=5>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=7>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=6>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=7>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=8>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=13>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/tools/souvenirs.py", line 130, in try_replay
+    return read_replay(url)
+BrokenPipeError: [Errno 32] Broken pipe
+150 new runs, 0 without a replay address, 0 unreadable, 2802 calls left
+Wrote souvenirs.js from 150 runs
+
+real	4m41.679s
+user	5m3.294s
+sys	0m21.366s
