@@ -1,42 +1,13 @@
   limits {'X-Rate-Limit-Remaining-Minute': '59', 'X-Rate-Limit-Remaining-Day': '2999'}
-parsedMatches 100 [{'match_id': 9166219449}, {'match_id': 9166217080}, {'match_id': 9166216610}]
-  limits {'X-Rate-Limit-Remaining-Minute': '58', 'X-Rate-Limit-Remaining-Day': '2998'}
-pub [{'match_id': 9166266264, 'match_seq_num': 7697908144, 'radiant_win': False, 'start_time': 1798135592, 'duration': 0, 'lobby_type': 14, 'game_mode': 13, 'avg_rank_tier': 41, 'num_rank_tier': 1, 'cluster': 405, 'radiant_team': [0, 0, 0, 0, 0], 'dire_team': [0, 0, 0, 0, 0]}]
+  limits {'X-Rate-Limit-Remaining-Minute': '49', 'X-Rate-Limit-Remaining-Day': '2989'}
+SQL select match_id,duration,start_time from public_matches where match_id between 9165670202 and 9165673202 and game_mode=19 and duration>1800 limit 200 -> None [{'match_id': 9165670202, 'duration': 2139, 'start_time': 1798119192}, {'match_id': 9165670203, 'duration': 2454, 'start_time': 1798119192}, {'match_id': 9165670204, 'duration': 2269, 'start_time': 1798119192}, {'match_id': 9165670205, 'duration': 2580, 'start_time': 1798119192}, {'match_id': 9165670211, 'duration': 2166, 'start_time': 1798119193}, {'match_id': 9165670213, 'duration': 2752, 'start_time': 1798119194}, {'match_id': 9165670214, 'duration': 2340, 'start_time': 1798119194}, {'match_id': 9165670218, 'duration': 2458, 'start_time': 1798119194}, {'match_id': 9165670220, 'duration': 2501, 'start_time': 1798119194}, {'match_id': 9165670221, 'duration': 2474, 'start_time': 1798119194}, {'match_id': 9165670222, 'duration': 3071, 'start_time': 1798119194}, {'match_id': 9165670223, 'duration': 2755, 'start_time': 1798119194}, {'match_id': 9165670225, 'duration': 2560, 'start_time': 17
+HTTP 404 https://api.opendota.com/api/replays?match_id=9165670202&match_id=9165670203&match_id=9165670204&match_id=9165670205&mat b'{"error":"Not Found"}'
   limits {'X-Rate-Limit-Remaining-Minute': '48', 'X-Rate-Limit-Remaining-Day': '2988'}
-SQL select table_name from information_schema.tables where table_schema='public' -> None [{'table_name': 'teams'}, {'table_name': 'notable_players'}, {'table_name': 'public_matches'}, {'table_name': 'heroes'}, {'table_name': 'match_patch'}, {'table_name': 'matches'}, {'table_name': 'picks_bans'}, {'table_name': 'team_match'}, {'table_name': 'leagues'}, {'table_name': 'team_rating'}, {'table_name': 'player_matches'}, {'table_name': 'items'}]
-HTTP 400 https://api.opendota.com/api/explorer?sql=select%20count%28%2A%29%20n%2C%20count%28p.match_id%29%20parsed%20from%20publi b'{"err":"error: permission denied for table parsed_matches","rows":[]}'
-  limits {'X-Rate-Limit-Remaining-Minute': '38', 'X-Rate-Limit-Remaining-Day': '2978'}
-SQL select count(*) n, count(p.match_id) parsed from public_matches m left join parsed_matches p using(match_id) where m.match_id between 9163266264 and 9163366264  -> error: permission denied for table parsed_matches []
-  limits {'X-Rate-Limit-Remaining-Minute': '28', 'X-Rate-Limit-Remaining-Day': '2968'}
-SQL select game_mode, count(*) n from public_matches where match_id between 9163266264 and 9163316264 group by 1 order by 2 desc limit 6 -> None [{'game_mode': 19, 'n': 26098}, {'game_mode': 22, 'n': 9789}, {'game_mode': 23, 'n': 4063}, {'game_mode': 4, 'n': 609}, {'game_mode': 13, 'n': 380}, {'game_mode': 1, 'n': 264}]
-HTTP 400 https://api.opendota.com/api/explorer?sql=select%20m.match_id%2C%20m.duration%2C%20m.radiant_win%20from%20public_matches b'{"err":"error: permission denied for table parsed_matches","rows":[]}'
-  limits {'X-Rate-Limit-Remaining-Minute': '18', 'X-Rate-Limit-Remaining-Day': '2958'}
-SQL select m.match_id, m.duration, m.radiant_win from public_matches m join parsed_matches p using(match_id) where m.match_id between 9160266264 and 9165266264 and  -> error: permission denied for table parsed_matches []
-  limits {'X-Rate-Limit-Remaining-Minute': '17', 'X-Rate-Limit-Remaining-Day': '2957'}
-9166219449 23 1132
-  limits {'X-Rate-Limit-Remaining-Minute': '16', 'X-Rate-Limit-Remaining-Day': '2956'}
-9166217080 23 865
-  limits {'X-Rate-Limit-Remaining-Minute': '15', 'X-Rate-Limit-Remaining-Day': '2955'}
-9166216610 23 1152
-  limits {'X-Rate-Limit-Remaining-Minute': '14', 'X-Rate-Limit-Remaining-Day': '2954'}
-9166212961 23 1165
-  limits {'X-Rate-Limit-Remaining-Minute': '13', 'X-Rate-Limit-Remaining-Day': '2953'}
-9166212576 23 1120
-  limits {'X-Rate-Limit-Remaining-Minute': '12', 'X-Rate-Limit-Remaining-Day': '2952'}
-9166212018 23 1070
-  limits {'X-Rate-Limit-Remaining-Minute': '11', 'X-Rate-Limit-Remaining-Day': '2951'}
-9166210385 23 1280
-  limits {'X-Rate-Limit-Remaining-Minute': '10', 'X-Rate-Limit-Remaining-Day': '2950'}
-9166210198 23 1256
-  limits {'X-Rate-Limit-Remaining-Minute': '9', 'X-Rate-Limit-Remaining-Day': '2949'}
-9166209384 23 1435
-  limits {'X-Rate-Limit-Remaining-Minute': '8', 'X-Rate-Limit-Remaining-Day': '2948'}
-9166208148 23 1274
-  limits {'X-Rate-Limit-Remaining-Minute': '7', 'X-Rate-Limit-Remaining-Day': '2947'}
-9166207764 23 1257
-  limits {'X-Rate-Limit-Remaining-Minute': '6', 'X-Rate-Limit-Remaining-Day': '2946'}
-9166207447 23 1181
-m19 []
-HTTP 429 https://api.opendota.com/api/explorer?sql=select%20m.match_id%20from%20public_matches%20m%20left%20join%20parsed_matches b'{"error":"minute rate limit exceeded"}'
-  limits {'X-Rate-Limit-Remaining-Minute': '-4', 'X-Rate-Limit-Remaining-Day': '2936'}
-SQL select m.match_id from public_matches m left join parsed_matches p using(match_id) where m.match_id between 9163266264 and 9163366264 and game_mode=19 and p.mat -> None None
+Traceback (most recent call last):
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/probe.py", line 23, in <module>
+    q=replays(ids[:n]);print('BACK',back,'asked',len(ids[:n]),'got',len(q),'with salt',sum(bool(x.get('replay_salt')) for x in q),str(q[:1]))
+                                                                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/probe.py", line 23, in <genexpr>
+    q=replays(ids[:n]);print('BACK',back,'asked',len(ids[:n]),'got',len(q),'with salt',sum(bool(x.get('replay_salt')) for x in q),str(q[:1]))
+                                                                                                ^^^^^
+AttributeError: 'str' object has no attribute 'get'
