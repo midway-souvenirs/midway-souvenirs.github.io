@@ -11,21 +11,24 @@ def call(u,post=False,cost=1):
     try:return json.loads(b)
     except Exception:return None
 sql=lambda q:(call(A+'/explorer?sql='+urllib.parse.quote(q),cost=10) or {}).get('rows') or []
-top=call(A+'/publicMatches')[0]['match_id'];print('left',left)
-M=[]
-for back,n in((600000,6),(3000000,6),(12000000,4)):
-    a=top-back;r=sql(f"select match_id,duration,start_time from public_matches where match_id between {a} and {a+3000} and game_mode=19 and duration>1800 limit 60")
-    print(back,len(r));M+=[(back,x['match_id']) for x in r[::max(1,len(r)//n)][:n]]
-for b,m in M:
-    j=call(f'{A}/request/{m}',True,10);print(int(time.time()-t0),'request',b,m,str(j)[:200],'left',left)
-got={}
-for wait in(20,60,120,240,300):
-    time.sleep(wait)
-    for b,m in M:
-        if m in got:continue
-        j=call(f'{A}/matches/{m}') or {}
-        if j.get('replay_url'):got[m]=j;print(int(time.time()-t0),'READY',b,m,j.get('version'),j['replay_url'])
-print('ready',len(got),'of',len(M),'left',left)
+top=call(A+'/publicMatches')[0]['match_id'];print('top',top,'left',left)
+got={};found=[];seen=0
+# where do parsed event runs sit? sample pages at several ages, then check their mode
+for back in (100000,700000,1500000,3000000,6000000,10000000,15000000):
+    ids=[];cur=top-back
+    for _ in range(5):
+        p=call(f'{A}/parsedMatches?less_than_match_id={cur}') or []
+        if not p:break
+        ids+=[x['match_id'] for x in p];cur=ids[-1]
+    if not ids:print(back,'none');continue
+    r=sql(f"select match_id,game_mode,duration from public_matches where match_id in ({','.join(map(str,ids))})")
+    c=collections.Counter(x['game_mode'] for x in r);ev=[x['match_id'] for x in r if x['game_mode']==19]
+    print(back,'ids',len(ids),'span',ids[0]-ids[-1],'known',len(r),dict(c),'left',left);found+=ev[:3]
+print('event runs',found)
+for m in found[:8]:
+    j=call(f'{A}/matches/{m}') or {};print(m,j.get('version'),j.get('replay_url'),j.get('duration'),bool(j.get('od_data')),str(j.get('od_data'))[:200])
+    if j.get('replay_url'):got[m]=j
+print('ready',len(got),'of',len(found),'left',left)
 for m,j in list(got.items())[:1]:
     s=json.dumps(j);print('relics',collections.Counter(re.findall(r'\w*(?:relic|souvenir|dark_carnival)\w*',s)).most_common(40))
     print({k:str(v)[:500] for k,v in j['players'][0].items()})
