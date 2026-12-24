@@ -1,13 +1,37 @@
-  limits {'X-Rate-Limit-Remaining-Minute': '59', 'X-Rate-Limit-Remaining-Day': '2999'}
-  limits {'X-Rate-Limit-Remaining-Minute': '49', 'X-Rate-Limit-Remaining-Day': '2989'}
-SQL select match_id,duration,start_time from public_matches where match_id between 9165670202 and 9165673202 and game_mode=19 and duration>1800 limit 200 -> None [{'match_id': 9165670202, 'duration': 2139, 'start_time': 1798119192}, {'match_id': 9165670203, 'duration': 2454, 'start_time': 1798119192}, {'match_id': 9165670204, 'duration': 2269, 'start_time': 1798119192}, {'match_id': 9165670205, 'duration': 2580, 'start_time': 1798119192}, {'match_id': 9165670211, 'duration': 2166, 'start_time': 1798119193}, {'match_id': 9165670213, 'duration': 2752, 'start_time': 1798119194}, {'match_id': 9165670214, 'duration': 2340, 'start_time': 1798119194}, {'match_id': 9165670218, 'duration': 2458, 'start_time': 1798119194}, {'match_id': 9165670220, 'duration': 2501, 'start_time': 1798119194}, {'match_id': 9165670221, 'duration': 2474, 'start_time': 1798119194}, {'match_id': 9165670222, 'duration': 3071, 'start_time': 1798119194}, {'match_id': 9165670223, 'duration': 2755, 'start_time': 1798119194}, {'match_id': 9165670225, 'duration': 2560, 'start_time': 17
-HTTP 404 https://api.opendota.com/api/replays?match_id=9165670202&match_id=9165670203&match_id=9165670204&match_id=9165670205&mat b'{"error":"Not Found"}'
-  limits {'X-Rate-Limit-Remaining-Minute': '48', 'X-Rate-Limit-Remaining-Day': '2988'}
-Traceback (most recent call last):
-  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/probe.py", line 23, in <module>
-    q=replays(ids[:n]);print('BACK',back,'asked',len(ids[:n]),'got',len(q),'with salt',sum(bool(x.get('replay_salt')) for x in q),str(q[:1]))
-                                                                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/midway-souvenirs.github.io/midway-souvenirs.github.io/probe.py", line 23, in <genexpr>
-    q=replays(ids[:n]);print('BACK',back,'asked',len(ids[:n]),'got',len(q),'with salt',sum(bool(x.get('replay_salt')) for x in q),str(q[:1]))
-                                                                                                ^^^^^
-AttributeError: 'str' object has no attribute 'get'
+left 2999
+600000 60
+3000000 60
+12000000 60
+400 https://api.opendota.com/api/request/9165676004 b'{"error":"API key required to parse event matches"}'
+46 request 600000 9165676004 {'error': 'API key required to parse event matches'} left 2959
+400 https://api.opendota.com/api/request/9165676021 b'{"error":"API key required to parse event matches"}'
+57 request 600000 9165676021 {'error': 'API key required to parse event matches'} left 2949
+429 https://api.opendota.com/api/request/9165676050 b'{"error":"minute rate limit exceeded"}'
+68 request 600000 9165676050 {'error': 'minute rate limit exceeded'} left 2939
+429 https://api.opendota.com/api/request/9165676082 b'{"error":"minute rate limit exceeded"}'
+79 request 600000 9165676082 {'error': 'minute rate limit exceeded'} left 2929
+429 https://api.opendota.com/api/request/9165676106 b'{"error":"minute rate limit exceeded"}'
+90 request 600000 9165676106 {'error': 'minute rate limit exceeded'} left 2919
+400 https://api.opendota.com/api/request/9165676121 b'{"error":"API key required to parse event matches"}'
+102 request 600000 9165676121 {'error': 'API key required to parse event matches'} left 2909
+400 https://api.opendota.com/api/request/9163276007 b'{"error":"API key required to parse event matches"}'
+113 request 3000000 9163276007 {'error': 'API key required to parse event matches'} left 2899
+400 https://api.opendota.com/api/request/9163276020 b'{"error":"API key required to parse event matches"}'
+125 request 3000000 9163276020 {'error': 'API key required to parse event matches'} left 2889
+400 https://api.opendota.com/api/request/9163276051 b'{"error":"API key required to parse event matches"}'
+136 request 3000000 9163276051 {'error': 'API key required to parse event matches'} left 2879
+400 https://api.opendota.com/api/request/9163276075 b'{"error":"API key required to parse event matches"}'
+147 request 3000000 9163276075 {'error': 'API key required to parse event matches'} left 2869
+400 https://api.opendota.com/api/request/9163276097 b'{"error":"API key required to parse event matches"}'
+159 request 3000000 9163276097 {'error': 'API key required to parse event matches'} left 2859
+400 https://api.opendota.com/api/request/9163276138 b'{"error":"API key required to parse event matches"}'
+170 request 3000000 9163276138 {'error': 'API key required to parse event matches'} left 2849
+400 https://api.opendota.com/api/request/9154276005 b'{"error":"API key required to parse event matches"}'
+182 request 12000000 9154276005 {'error': 'API key required to parse event matches'} left 2839
+400 https://api.opendota.com/api/request/9154276037 b'{"error":"API key required to parse event matches"}'
+193 request 12000000 9154276037 {'error': 'API key required to parse event matches'} left 2829
+400 https://api.opendota.com/api/request/9154276076 b'{"error":"API key required to parse event matches"}'
+204 request 12000000 9154276076 {'error': 'API key required to parse event matches'} left 2819
+400 https://api.opendota.com/api/request/9154276120 b'{"error":"API key required to parse event matches"}'
+216 request 12000000 9154276120 {'error': 'API key required to parse event matches'} left 2809
+ready 0 of 16 left 2729
