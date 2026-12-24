@@ -1,0 +1,37 @@
+// Written by tools/update.py from the same runs as stats.js.
+// heroes = [[six items], [next best three]]
+// check: n = runs that ended with three or more of their hero's six, e = their points above runs with similar spending,
+//   c = the same points for each hero's six most common finished items. Only runs not used to choose the six are counted.
+const ITEM_BUILDS={check:{"n":14920,"e":6.2,"c":2.8},heroes:{
+"arc_warden":[["dc_trident","greater_crit","watchers_gaze","dc_ballista","ultimate_scepter","treads_of_ermacor"],["dc_spell_prism","hydras_breath"]],
+"axe":[["dc_timeless_relic","dc_spell_prism","dc_arcanists_armor","dc_havoc_hammer","sange_and_yasha","berserkers_sabatons"],["black_king_bar","satanic","dc_apex"]],
+"bex":[["ultimate_scepter","dc_boots_of_bearing","shivas_guard","wand_of_the_brine","dc_trickster_cloak","dc_arcanists_armor"],["overwhelming_blink","dc_havoc_hammer","assault"]],
+"crystal_maiden":[["black_king_bar","kaya_and_sange","ultimate_scepter","shivas_guard","bloodstone","guardian_greaves"],["ristuls_devotion","dc_telescope","wand_of_the_brine"]],
+"dark_seer":[["ristuls_devotion","dc_arcanists_armor","assault","dc_boots_of_bearing","dc_minotaur_horn","bloodstone"],["overwhelming_blink","dc_trickster_cloak","ultimate_scepter"]],
+"dawnbreaker":[["sange_and_yasha","satanic","dc_paladin_sword","dc_spell_prism","berserkers_sabatons","ultimate_scepter"],["overwhelming_blink","dc_minotaur_horn","shivas_guard"]],
+"dazzle":[["ultimate_scepter","dc_trident","dc_telescope","dc_spell_prism","octarine_core","guardian_greaves"],["greater_crit","dc_timeless_relic","watchers_gaze"]],
+"gyrocopter":[["kaya_and_sange","octarine_core","ultimate_scepter","dc_timeless_relic","dc_spell_prism","slippers_of_the_abyss"],["black_king_bar","starforge","sange_and_yasha"]],
+"hoodwink":[["greater_crit","dc_ballista","watchers_gaze","yasha_and_kaya","dc_spell_prism","treads_of_ermacor"],["dc_telescope","dc_timeless_relic","black_king_bar"]],
+"invoker":[["octarine_core","dc_timeless_relic","dc_force_boots","starforge","dc_trident","dc_spell_prism"],["refresher","ultimate_scepter"]],
+"keeper_of_the_light":[["dc_telescope","ristuls_devotion","wand_of_the_brine","dc_boots_of_bearing","ultimate_scepter","dc_trickster_cloak"],["dc_timeless_relic","dc_arcanists_armor","bloodstone"]],
+"kez":[["greater_crit","treads_of_ermacor","dc_trident","moon_shard","butterfly","mjollnir"],["watchers_gaze","dc_paladin_sword","ristuls_devotion"]],
+"kunkka":[["ultimate_scepter","black_king_bar","dc_spell_prism","octarine_core","harpoon","treads_of_ermacor"],["dc_timeless_relic","dc_apex","shivas_guard"]],
+"largo":[["kaya_and_sange","ultimate_scepter","bloodstone","shivas_guard","dc_giants_ring","guardian_greaves"],["octarine_core","dc_spell_prism","dc_timeless_relic"]],
+"legion_commander":[["dc_spell_prism","ultimate_scepter","dc_havoc_hammer","octarine_core","black_king_bar","treads_of_ermacor"],["dc_vindicators_axe","harpoon","greater_crit"]],
+"lina":[["bloodstone","dc_timeless_relic","octarine_core","guardian_greaves","dc_telescope","ultimate_scepter"],["yasha_and_kaya","starforge","crellas_crozier"]],
+"marci":[["ristuls_devotion","greater_crit","treads_of_ermacor","sange_and_yasha","dc_penta_edged_sword","dc_paladin_sword"],["dc_spell_prism","octarine_core"]],
+"mars":[["ultimate_scepter","dc_spell_prism","dc_timeless_relic","dc_minotaur_horn","octarine_core","treads_of_ermacor"],["dc_elven_tunic","dc_havoc_hammer","ristuls_devotion"]],
+"mirana":[["dc_spell_prism","ultimate_scepter","greater_crit","treads_of_ermacor","octarine_core","dc_trident"],["dc_ballista"]],
+"muerta":[["greater_crit","hurricane_pike","dc_ballista","devastator","treads_of_ermacor","ultimate_scepter"],["yasha_and_kaya","dc_timeless_relic","black_king_bar"]],
+"oracle":[["octarine_core","dc_spell_prism","dc_telescope","dc_force_boots","dc_trickster_cloak","ultimate_scepter"],[]],
+"shredder":[["shivas_guard","dc_spell_prism","dc_giants_ring","dc_timeless_relic","ultimate_scepter","boots_of_bearing"],["crellas_crozier","dc_trickster_cloak","dc_minotaur_horn"]],
+"snapfire":[["dc_ballista","greater_crit","watchers_gaze","satanic","treads_of_ermacor","dc_paladin_sword"],[]],
+"sniper":[["ultimate_scepter","dc_spell_prism","kaya_and_sange","greater_crit","dc_khanda","treads_of_ermacor"],["yasha_and_kaya","skadi","sange_and_yasha"]],
+"spirit_breaker":[["ultimate_scepter","assault","dc_spell_prism","dc_trident","berserkers_sabatons","octarine_core"],["dc_trickster_cloak","dc_minotaur_horn","dc_havoc_hammer"]],
+"techies":[["bloodstone","shivas_guard","dc_telescope","dc_spell_prism","dc_trident","guardian_greaves"],["octarine_core","starforge","wand_of_the_brine"]],
+"troll_warlord":[["ultimate_scepter","dc_spell_prism","ristuls_devotion","wind_waker","dc_paladin_sword","treads_of_ermacor"],["harpoon","black_king_bar","octarine_core"]],
+"ursa":[["greater_crit","dc_spell_prism","slippers_of_the_abyss","octarine_core","sange_and_yasha","bfury"],["dc_vindicators_axe","dc_paladin_sword","ristuls_devotion"]],
+"venomancer":[["dc_ballista","dc_trident","octarine_core","ultimate_scepter","dc_boots_of_bearing","hydras_breath"],["dc_spell_prism","ristuls_devotion","dc_trickster_cloak"]],
+"void_spirit":[["ultimate_scepter","greater_crit","butterfly","devastator","slippers_of_the_abyss","dc_trident"],["dc_apex","ristuls_devotion","dc_timeless_relic"]],
+"windrunner":[["greater_crit","dc_apex","dc_ballista","watchers_gaze","treads_of_ermacor","dc_trident"],["dc_vindicators_axe","octarine_core","dc_spell_prism"]]
+}};

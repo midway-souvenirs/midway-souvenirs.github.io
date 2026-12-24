@@ -9,6 +9,8 @@ Percentages are estimates, because Valve hasn't published the real odds. They as
 The Items tab (`items.js`) shows, for each hero, the best starting souvenirs, how each item did, every recipe and every antique.
 
 - `stats.js` holds the item win rates. A daily workflow (`.github/workflows/update-stats.yml`) runs `tools/update.py`, which reads public matches from the Steam Web API and rates the last 7 days of runs. It needs a repository secret called `STEAM_API_KEY`. The runs it has saved are on the `data` branch.
+- `builds.js` holds a six-item build for each hero, written by the same script. `best_six` in `tools/update.py` explains how the items are chosen.
+- `souvenir-text.js` holds what each souvenir does: the game's own English text with its numbers filled in.
 - `items-data.js` holds what only changes with a game patch: item prices, stats, recipes and pools, from [GameTracking-Dota2](https://github.com/SteamDatabase/GameTracking-Dota2). It also holds the starting souvenir win rates, read from [midwaystats.com](https://midwaystats.com) in December 2026. Public match data doesn't include souvenirs, so those don't update daily.
 - The first item numbers came from runs collected by [midway-stats-collector](https://github.com/qiwiqiki/midway-stats-collector). Item icons come from [dota-2-midway-of-madness-stats](https://github.com/ereticor/dota-2-midway-of-madness-stats).
 
