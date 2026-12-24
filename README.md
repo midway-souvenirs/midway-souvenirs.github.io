@@ -6,6 +6,10 @@ It is one static page (`index.html`), a screenshot reader (`scan.js`) and one ic
 
 Percentages are estimates, because Valve hasn't published the real odds. They assume the opening offer has one card from each pool and that every souvenir in a pool is equally likely.
 
-The Items tab (`items.js`, `items-data.js`, `items.webp`, `heroes.webp`) shows how each hero did with each item, counted from 41,856 public runs on 12 December 2026. The runs come from the Steam Web API, collected by [midway-stats-collector](https://github.com/qiwiqiki/midway-stats-collector). `items-data.js` explains every number. Prices and item pools come from [GameTracking-Dota2](https://github.com/SteamDatabase/GameTracking-Dota2), and item icons from [dota-2-midway-of-madness-stats](https://github.com/ereticor/dota-2-midway-of-madness-stats).
+The Items tab (`items.js`) shows, for each hero, the best starting souvenirs, how each item did, every recipe and every antique.
+
+- `stats.js` holds the item win rates. A daily workflow (`.github/workflows/update-stats.yml`) runs `tools/update.py`, which reads public matches from the Steam Web API and rates the last 7 days of runs. It needs a repository secret called `STEAM_API_KEY`. The runs it has saved are on the `data` branch.
+- `items-data.js` holds what only changes with a game patch: item prices, stats, recipes and pools, from [GameTracking-Dota2](https://github.com/SteamDatabase/GameTracking-Dota2). It also holds the starting souvenir win rates, read from [midwaystats.com](https://midwaystats.com) in December 2026. Public match data doesn't include souvenirs, so those don't update daily.
+- The first item numbers came from runs collected by [midway-stats-collector](https://github.com/qiwiqiki/midway-stats-collector). Item icons come from [dota-2-midway-of-madness-stats](https://github.com/ereticor/dota-2-midway-of-madness-stats).
 
 Icons and souvenir data come from [highestop/dota2-midway-of-madness](https://github.com/highestop/dota2-midway-of-madness). This is an unofficial fan tool, not affiliated with Valve. Dota 2 names and images belong to Valve Corporation.

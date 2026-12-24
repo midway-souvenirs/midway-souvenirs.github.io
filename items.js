@@ -1,19 +1,20 @@
 {
-// The Items tab: a hero picker that works like the one in Dota 2, and item results for the chosen hero.
-// The numbers and their meaning are in items-data.js.
+// The Items tab: a hero picker that works like the one in Dota 2, results for the chosen hero, every
+// antique, and the recipe of whatever was clicked. items-data.js and stats.js explain their numbers.
 const $=i=>document.getElementById(i), KEY='midway-souvenir-tracker-items';
-const {items:IT,heroes:HD,sheet:[COLS,ROWS]}=ITEM_DATA;
+const {items:IT,heroes:HD,souvenirs:SV,sheet:[COLS,ROWS]}=ITEM_DATA, HS=ITEM_STATS.heroes;
 // In portrait sheet order: [data key, name, nicknames players type]
 const HEROES=[['arc_warden','Arc Warden','aw zet'],['axe','Axe','mogul khan'],['bex','Bex & Bogg','bb bex and bogg'],['crystal_maiden','Crystal Maiden','cm rylai'],['dark_seer','Dark Seer','ds ishkafel'],['dawnbreaker','Dawnbreaker','db dawn valora'],['dazzle','Dazzle','daz'],['gyrocopter','Gyrocopter','gyro aurel'],['hoodwink','Hoodwink','hw squirrel'],['invoker','Invoker','voker kael carl'],['keeper_of_the_light','Keeper of the Light','kotl ezalor'],['kez','Kez','bird'],['kunkka','Kunkka','coco admiral'],['largo','Largo','frog'],['legion_commander','Legion Commander','lc tresdin'],['lina','Lina','slayer'],['marci','Marci',''],['mars','Mars',''],['mirana','Mirana','potm'],['muerta','Muerta',''],['oracle','Oracle','ora nerif'],['shredder','Timbersaw','timber shredder rizzrak'],['snapfire','Snapfire','snap beatrix'],['sniper','Sniper','kardel'],['spirit_breaker','Spirit Breaker','sb bara barathrum'],['techies','Techies','tech miner'],['troll_warlord','Troll Warlord','troll tw jahrakal'],['ursa','Ursa','bear'],['venomancer','Venomancer','veno'],['void_spirit','Void Spirit','vs inai'],['windrunner','Windranger','wr wind lyralei windrunner']];
 const ATTRS=[['STRENGTH','Strength'],['AGILITY','Agility'],['INTELLECT','Intelligence'],['ALL','Universal']];
-const SORTS={e:['Best for the gold',r=>r[3]],w:['Win rate',r=>r[2]],n:['Most bought',r=>r[1]],p:['Cheapest',r=>-IT[r[0]][1]]};
-const st={hero:'',sort:'e',tab:'s'};
+const SORTS={e:['Best for the gold',r=>r[3]],w:['Win rate',r=>r[2]],n:['Most bought',r=>r[1]],p:['Cheapest',r=>-IT[r[0]].c]};
+const st={hero:'',sort:'e',tab:'s',item:'',trail:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY))||{};if(HD[s.hero])st.hero=s.hero;if(SORTS[s.sort])st.sort=s.sort}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({hero:st.hero,sort:st.sort}))}catch{}};
 const esc=s=>s.replace(/&/g,'&amp;'), slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-');
 const nameOf=k=>HEROES.find(h=>h[0]===k)[1];
 const face=k=>`<span class="face" style="--x:${k%8/7*100}%;--y:${(k/8|0)/3*100}%"></span>`;
-const pic=i=>`<span class="it" style="--x:${i%COLS/(COLS-1)*100}%;--y:${(i/COLS|0)/(ROWS-1)*100}%"></span>`;
+const pic=i=>{const s=IT[i].s;return`<span class="it" style="--x:${s%COLS/(COLS-1)*100}%;--y:${(s/COLS|0)/(ROWS-1)*100}%"></span>`};
+const nm=i=>esc(IT[i].n);
 const pts=e=>(e>0?'+':e<0?'\u2212':'')+Math.abs(e).toFixed(1);
 const gold=n=>n.toLocaleString('en-US');
 
@@ -41,24 +42,73 @@ function search(){
 function choose(k,move){
   st.hero=k;$('hq').value='';search();save();draw();
   history.replaceState(null,'','#items/'+slug(nameOf(k)));
-  if(move)$('ires').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  if(move)$('ihero').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
+const date=(d,y)=>new Date(d+'T00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',...(y?{year:'numeric'}:{}),timeZone:'UTC'});
+const when=()=>{const{from,to}=ITEM_STATS;return from===to?'on '+date(to,1):`from ${date(from)} to ${date(to,1)}`};
 function draw(){
   for(const b of $('pick').querySelectorAll('button'))b.setAttribute('aria-pressed',HEROES[b.dataset.k][0]===st.hero);
-  $('ires').hidden=!st.hero;if(!st.hero)return;
-  const h=HD[st.hero],by=k=>[...h.i].sort((a,b)=>SORTS[k][1](b)-SORTS[k][1](a)||b[1]-a[1]);
+  $('ihero').hidden=$('imid').hidden=!st.hero;$('icols').classList.toggle('nohero',!st.hero);
+  antiques();if(!st.hero)return;
+  const h=HS[st.hero],pool=HD[st.hero],by=k=>[...h.i].sort((a,b)=>SORTS[k][1](b)-SORTS[k][1](a)||b[1]-a[1]);
   $('ihn').textContent=nameOf(st.hero);
-  $('iwhy').textContent=`Won ${h.b}% of ${h.n.toLocaleString('en-US')} runs that lasted 30 minutes or more. The numbers below come from the items held at the end of those runs.`;
-  const card=(t,sub,L,v,luck)=>`<article class="card"><header><h3>${t}</h3><small>${sub}</small></header>${L.map(r=>`<div class="tk">${pic(r[0])}<span>${esc(IT[r[0]][0])}<small>${gold(IT[r[0]][1])} gold${luck&&!r[4]?', could be luck':''}</small></span><b${luck&&!r[4]?' class="eq"':''}>${v(r)}</b></div>`).join('')||'<p class="none">No item stands out from chance for this hero.</p>'}</article>`;
-  $('itop').innerHTML=card('Best for the gold','Beats runs that spent about the same',by('e').filter(r=>r[3]>0).sort((a,b)=>b[4]-a[4]).slice(0,4),r=>pts(r[3]),true)
-    +card('Highest win rate','Of runs that ended with the item',by('w').slice(0,4),r=>r[2].toFixed(1)+'%')
-    +card('Most bought','Share of runs that ended with it',by('n').slice(0,4),r=>Math.round(r[1]/h.n*100)+'%');
+  $('iwhy').textContent=`Won ${h.b}% of ${gold(h.n)} runs that lasted 30 minutes or more. Item numbers come from what the hero held at the end of those runs. Click any item for its recipe.`;
+  const card=(t,sub,rows)=>`<article class="card"><header><h3>${t}</h3><small>${sub}</small></header>${rows||'<p class="none">Nothing to show for this hero yet.</p>'}</article>`;
+  const list=(L,v,luck)=>L.map(r=>`<button class="tk" data-item="${r[0]}">${pic(r[0])}<span>${nm(r[0])}<small>${gold(IT[r[0]].c)} gold${luck&&!r[4]?', could be luck':''}</small></span><b${luck&&!r[4]?' class="eq"':''}>${v(r)}</b></button>`).join('');
+  const sv=SV[st.hero];
+  $('itop').innerHTML=card('Best souvenirs to start with',sv?'Win rate of runs that started with it':'',sv?sv.i.slice(0,4).map(([i,n,w,e,c])=>`<div class="tk"><span class="ic" style="--s:44px;--x:${i%12/11*100}%;--y:${(i/12|0)/15*100}%"></span><span>${SOUVENIR_NAMES[i]}<small>${gold(n)} runs${c&&e>0?'':', could be luck'}</small></span><b${c&&e>0?'':' class="eq"'}>${w.toFixed(1)}%</b></div>`).join('')+`<p class="base">This hero's average in that data is ${sv.b}%.</p>`:`<p class="none">No souvenir win rates for ${esc(nameOf(st.hero))} yet.</p>`)
+    +card('Best items for the gold','Points above runs that spent about the same',list(by('e').filter(r=>r[3]>0).sort((a,b)=>b[4]-a[4]).slice(0,4),r=>pts(r[3]),true))
+    +card('Highest win rate items','Win rate of runs that ended with it',list(by('w').slice(0,4),r=>r[2].toFixed(1)+'%'))
+    +card('Most bought items','Share of runs that ended with it',list(by('n').slice(0,4),r=>Math.round(r[1]/h.n*100)+'%'));
   for(const b of $('isort').children)b.setAttribute('aria-pressed',b.dataset.s===st.sort);
-  $('irows').innerHTML=by(st.sort).map(([i,n,w,e,c])=>{const into=IT[i][3].filter(j=>h.i.some(r=>r[0]===j)||h.few.includes(j)).map(j=>IT[j][0]);
-    return`<tr><th scope="row"><div class="nm">${pic(i)}<span>${esc(IT[i][0])}${IT[i][2]?' <em>Antique</em>':''}<small class="m">${gold(IT[i][1])} gold, in ${share(n/h.n)} of runs</small>${into.length?`<small>Builds into ${esc(into.slice(0,2).join(' or '))}</small>`:''}</span></div></th>
-    <td>${w.toFixed(1)}%</td><td class="${c?e>0?'up':'dn':'eq'}">${pts(e)}<small>${c?e>0?'Better':'Worse':'Could be luck'}</small></td><td class="d">${share(n/h.n)}</td><td class="d">${gold(IT[i][1])}</td></tr>`}).join('');
-  $('ifew').hidden=!h.few.length;$('ifew').innerHTML=`<b>Too few runs to rate:</b> ${h.few.map(i=>esc(IT[i][0])).join(', ')}. The shop can offer these to ${esc(nameOf(st.hero))}, but fewer than 60 of these runs ended with each one.`;
+  const can=new Set([...pool.p,...pool.q,...h.i.map(r=>r[0])]);
+  $('irows').innerHTML=by(st.sort).map(([i,n,w,e,c])=>{const into=(IT[i].u||[]).filter(j=>can.has(j));
+    return`<tr class="${i===st.item?'on':''}"><th scope="row"><button class="nm" data-item="${i}">${pic(i)}<span>${nm(i)}${IT[i].a?' <em>Antique</em>':''}<small>${gold(IT[i].c)} gold<span class="m">, in ${share(n/h.n)} of runs</span></small>${into.length?`<small>Builds into ${into.slice(0,2).map(nm).join(' or ')}</small>`:''}</span></button></th>
+    <td>${w.toFixed(1)}%</td><td class="${c?e>0?'up':'dn':'eq'}">${pts(e)}<small>${c?e>0?'Better':'Worse':'Could be luck'}</small></td><td class="d">${share(n/h.n)}</td></tr>`}).join('');
+  const rated=new Set(h.i.map(r=>r[0])),few=[...pool.p,...pool.q].filter(i=>!rated.has(i));
+  $('ifew').hidden=!few.length;$('ifew').innerHTML=`<b>Too few runs to rate:</b> ${few.map(nm).join(', ')}. The shop can offer these to ${esc(nameOf(st.hero))}, but fewer than 60 of these runs ended with each one.`;
 }
+
+// Every antique. With a hero chosen, the ones the shop can offer that hero come first.
+const ANT=Object.keys(IT).filter(i=>IT[i].a), OFFERED=new Set(Object.values(HD).flatMap(h=>h.q));
+function antiques(){
+  const mine=st.hero?new Set(HD[st.hero].q):null,win=st.hero?Object.fromEntries(HS[st.hero].i.map(r=>[r[0],r[2]])):{};
+  const sec=(t,L)=>L.length?`<h3>${t}</h3>${L.map(i=>`<button data-item="${i}" aria-pressed="${i===st.item}">${pic(i)}<span>${nm(i)}<small>${gold(IT[i].c)} gold${win[i]?`, ${Math.round(win[i])}% win`:''}</small></span></button>`).join('')}`:'';
+  const main=ANT.filter(i=>OFFERED.has(i)),parts=ANT.filter(i=>!OFFERED.has(i));
+  $('alist').innerHTML=(mine?sec('For '+esc(nameOf(st.hero)),main.filter(i=>mine.has(i)))+sec('For other heroes',main.filter(i=>!mine.has(i))):sec('Finished antiques',main))+sec('Antique parts',parts);
+}
+
+// The recipe, down to the basic parts. On a narrow screen it opens over the page instead of beside it.
+const wide=matchMedia('(min-width:1100px)');
+function tree(i,seen){
+  const [first,...rest]=IT[i].r||[];if(!first||seen.includes(i))return'';
+  const other=[...new Set(rest.flatMap(r=>r[0]))].filter(p=>!first[0].includes(p));
+  return`<ul>${first[0].map(p=>`<li><button data-item="${p}">${pic(p)}<span>${nm(p)}<small>${gold(IT[p].c)} gold</small></span></button>${tree(p,[...seen,i])}</li>`).join('')}${first[1]?`<li class="sc"><span>Recipe<small>${gold(first[1])} gold</small></span></li>`:''}${other.length?`<li class="sc"><small>Can also use ${other.map(nm).join(' or ')}</small></li>`:''}</ul>`;
+}
+function recipe(){
+  const i=st.item,x=IT[i];
+  if(!i){$('rec').innerHTML='<h2>Recipe</h2><p>Click an item or an antique to see how to build it.</p>';return}
+  const who=x.a?HEROES.filter(h=>HD[h[0]].q.includes(i)).map(h=>esc(h[1])):[];
+  const html=`${st.trail.length?`<button class="bk" data-back>Back to ${nm(st.trail.at(-1))}</button>`:''}<div class="rh">${pic(i)}<div><h2>${nm(i)}</h2><p>${gold(x.c)} gold${x.a?' <em>Antique</em>':''}</p></div></div>
+    ${x.t?`<p class="stat">${x.t.map(esc).join('<br>')}</p>`:''}<h3>${x.r?'Build it from':'Basic item'}</h3>${x.r?tree(i,[]):'<p>Bought whole, with no recipe.</p>'}
+    ${x.u?`<h3>Used in</h3><div class="us">${x.u.map(j=>`<button data-item="${j}">${pic(j)}<span>${nm(j)}</span></button>`).join('')}</div>`:''}
+    ${who.length?`<h3>Heroes offered it</h3><p>${who.length===31?'All 31 heroes':who.join(', ')}</p>`:''}`;
+  $('rec').innerHTML=html;$('rbody').innerHTML=html;
+}
+function show(i,back){
+  if(!back&&st.item&&(st.fromRecipe))st.trail.push(st.item);else if(!back)st.trail=[];
+  st.item=i;recipe();
+  for(const b of $('alist').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.item===i);
+  for(const r of $('irows').children)r.classList.toggle('on',r.querySelector('button').dataset.item===i);
+  if(wide.matches)$('rec').scrollTop=0;else{if(!$('rdlg').open)$('rdlg').showModal();$('rdlg').scrollTop=0}
+}
+$('tab-i').addEventListener('click',e=>{
+  if(e.target===$('rdlg')||e.target.closest('[data-close]')){$('rdlg').close();return}
+  if(e.target.closest('[data-back]')){show(st.trail.pop(),true);return}
+  const b=e.target.closest('[data-item]');if(!b||b.dataset.item===st.item&&(wide.matches||$('rdlg').open))return;
+  st.fromRecipe=!!e.target.closest('#rec,#rdlg');show(b.dataset.item);
+});
+wide.addEventListener('change',()=>$('rdlg').open&&$('rdlg').close());
 const share=x=>x<.01?'under 1%':Math.round(x*100)+'%';
 
 function tab(t,push){
@@ -88,6 +138,8 @@ addEventListener('keydown',e=>{
   if(st.tab!=='i'||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||!/^[a-z]$/i.test(e.key)||document.querySelector('dialog[open]')||e.target.closest?.('input,select,textarea'))return;
   $('hq').value='';$('hq').focus();
 });
+$('idate').textContent=`Item numbers count ${gold(ITEM_STATS.runs)} public runs of 30 minutes or more, played ${when()}.`;
+recipe();
 addEventListener('popstate',route);addEventListener('hashchange',route);
 route();
 }

@@ -1,0 +1,57 @@
+name: Update item stats
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: update-stats
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check for the Steam key
+        id: key
+        run: |
+          if [ -n "$STEAM_API_KEY" ]; then echo "ready=yes" >> "$GITHUB_OUTPUT"
+          else echo "::notice::No STEAM_API_KEY secret yet, so nothing was updated."; fi
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ready
+      - name: Get the saved runs
+        if: steps.key.outputs.ready
+        run: |
+          if git fetch --depth 1 origin data; then git show FETCH_HEAD:runs.jsonl.gz > "$RUNNER_TEMP/runs.jsonl.gz"; fi
+      - name: Collect runs and work out the numbers
+        if: steps.key.outputs.ready
+        run: python3 tools/update.py "$RUNNER_TEMP/runs.jsonl.gz"
+      - name: Publish
+        if: steps.key.outputs.ready
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Update item stats"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          # The saved runs live alone on their own branch, replaced each day so the repository stays small.
+          git checkout --orphan saved-runs
+          git rm -rfq --cached .
+          cp "$RUNNER_TEMP/runs.jsonl.gz" runs.jsonl.gz
+          git add -f runs.jsonl.gz
+          git commit -qm "Saved runs"
+          git push --force origin HEAD:data
+      - name: Rebuild the site
+        if: steps.key.outputs.ready
+        # A push made by a workflow doesn't rebuild the site on its own.
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
