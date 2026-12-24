@@ -62,8 +62,8 @@ function draw(){
   const card=(t,sub,rows)=>`<article class="card"><header><h3>${t}</h3><small>${sub}</small></header>${rows||'<p class="none">Nothing to show for this hero yet.</p>'}</article>`;
   const list=(L,v,luck)=>L.map(r=>`<button class="tk" data-item="${r[0]}">${pic(r[0])}<span>${nm(r[0])}<small>${gold(IT[r[0]].c)} gold${luck&&!r[4]?', could be luck':''}</small></span><b${luck&&!r[4]?' class="eq"':''}>${v(r)}</b></button>`).join('');
   // The souvenir card uses the runs of 30 minutes or more. A few heroes only have the other source.
-  const sv=SV[st.hero],long=sv.i.length>0,top=long?sv.i:sv.x;
-  $('itop').innerHTML=card('Best souvenirs to start with',long?'Win rate of runs that started with it':'Win rate of runs of any length that started with it',top.slice(0,4).map(([i,n,w,e,c])=>`<button class="tk" data-sv="${i}"><span class="ic" style="--s:44px;--x:${i%12/11*100}%;--y:${(i/12|0)/15*100}%"></span><span>${SOUVENIR_NAMES[i]}<small>${gold(n)} runs${c&&e>0?'':', could be luck'}</small></span><b${c&&e>0?'':' class="eq"'}>${w.toFixed(1)}%</b></button>`).join('')+`<p class="base">Click one to see what it does. This hero's average in that data is ${long?sv.b:sv.xb}%.</p><button class="all" data-list="s">See every souvenir</button>`)
+  const sv=SV[st.hero],known=[...winRates().values()].filter(r=>r.e>0).sort((a,b)=>b.e-a.e),long=known.filter(r=>r.long).length>=3,top=long?known.filter(r=>r.long):known;
+  $('itop').innerHTML=card('Best souvenirs to start with',long?'Win rate of runs that started with it':'Win rate of runs of any length that started with it',top.slice(0,4).map(({i,n,w,e,c})=>`<button class="tk" data-sv="${i}"><span class="ic" style="--s:44px;--x:${i%12/11*100}%;--y:${(i/12|0)/15*100}%"></span><span>${SOUVENIR_NAMES[i]}<small>${gold(n)} runs${c&&e>0?'':', could be luck'}</small></span><b${c&&e>0?'':' class="eq"'}>${w.toFixed(1)}%</b></button>`).join('')+`<p class="base">Click one to see what it does. This hero's average in that data is ${long?sv.b??SOUVENIR_STATS.heroes[st.hero].b:sv.xb}%.</p><button class="all" data-list="s">See every souvenir</button>`)
     +card('Best items for the gold','Points above runs that spent about the same',list(by('e').filter(r=>r[3]>0).sort((a,b)=>b[4]-a[4]).slice(0,4),r=>pts(r[3]),true))
     +card('Highest win rate items','Win rate of runs that ended with it',list(by('w').slice(0,4),r=>r[2].toFixed(1)+'%'))
     +card('Most bought items','Share of runs that ended with it',list(by('n').slice(0,4),r=>Math.round(r[1]/h.n*100)+'%'));
@@ -81,20 +81,27 @@ function draw(){
 
 // Every souvenir the hero can be offered. Those without a win rate always come last.
 const SCOLS={a:r=>-ORDER.indexOf(r.i),w:r=>r.w,e:r=>r.e,n:r=>r.n}, ORDER=SOUVENIR_NAMES.map((_,i)=>i).sort((a,b)=>SOUVENIR_NAMES[a].localeCompare(SOUVENIR_NAMES[b]));
+// Win rates come from three places: replays read every day (SOUVENIR_STATS), and two published lists. The one with
+// the most runs is used for each souvenir, so the daily numbers take over as they grow.
+function winRates(){
+  const sv=SV[st.hero],found=new Map();
+  for(const [L,long] of [[SOUVENIR_STATS.heroes[st.hero]?.i||[],true],[sv.i,true],[sv.x,false]])
+    for(const [i,n,w,e,c] of L)if(!(found.get(i)?.n>=n)&&!(found.has(i)&&!long&&found.get(i).long&&found.get(i).n>=100))found.set(i,{i,n,w,e,c,long});
+  return found;
+}
 function souvenirs(){
   for(const b of $('ilist').children)b.setAttribute('aria-pressed',b.dataset.list===st.list);
   $('ilisti').hidden=$('isort').hidden=st.list!=='i';$('ilists').hidden=st.list!=='s';
-  const sv=SV[st.hero],[own,...shared]=SOUVENIR_POOLS[nameOf(st.hero)],found=new Map();
-  for(const [L,long] of [[sv.i,true],[sv.x,false]])for(const [i,n,w,e,c] of L)found.set(i,{i,n,w,e,c,long});
+  const sv=SV[st.hero],[own,...shared]=SOUVENIR_POOLS[nameOf(st.hero)],found=winRates();
   const rows=[...own,...shared.flat()].map(i=>found.get(i)||{i}),f=SCOLS[st.ssort],name=SCOLS.a;
   rows.sort((a,b)=>(b.n>0)-(a.n>0)||(a.n?(f(b)-f(a))*(st.sflip?-1:1):0)||name(b)-name(a));
   for(const b of $('stab').tHead.querySelectorAll('button'))b.dataset.s===st.ssort?b.parentNode.setAttribute('aria-sort',(st.ssort==='a')!==st.sflip?'ascending':'descending'):b.parentNode.removeAttribute('aria-sort');
   $('srows').innerHTML=rows.map(({i,n,w,e,c,long})=>`<tr${n?'':' class="nodata"'}><th scope="row"><button class="nm" data-sv="${i}"><span class="ic" style="--s:44px;--x:${i%12/11*100}%;--y:${(i/12|0)/15*100}%"></span><span>${SOUVENIR_NAMES[i]}<small>${own.includes(i)?`Only for ${esc(nameOf(st.hero))}`:'Shared'}${n?`<span class="m">, ${gold(n)} runs</span>`:''}</small></span></button></th>${n
     ?`<td>${long?w.toFixed(1):w}%<small>${long?'30+ min runs':'All runs'}</small></td><td class="${c?e>0?'up':'dn':'eq'}">${pts(e)}<small>${c?e>0?'Better':'Worse':'Could be luck'}</small></td><td class="d">${gold(n)}</td>`
     :'<td colspan="3">No win rate yet</td>'}</tr>`).join('');
-  $('snote').textContent=`${found.size} of the ${rows.length} souvenirs ${nameOf(st.hero)} can be offered have a win rate. ${long30(sv)}`;
+  const short=[...found.values()].some(r=>!r.long);
+  $('snote').textContent=`${found.size} of the ${rows.length} souvenirs ${nameOf(st.hero)} can be offered have a win rate.${short?` "All runs" counts early losses too, so those win rates are lower: this hero's average is ${sv.xb}% there${sv.b?` and ${sv.b}% in runs of 30 minutes or more`:''}.`:''} Compare souvenirs by the points above that average. New runs are read from replays every day, and a souvenir switches to that count once it has more runs than the published one.`;
 }
-const long30=sv=>(sv.i.length?`"30+ min runs" leaves out early losses, so those win rates are higher: this hero's average is ${sv.b}% there and ${sv.xb}% in all runs. `:`This hero's average in all runs is ${sv.xb}%. `)+'Compare souvenirs by the points above that average.';
 
 // Every antique. With a hero chosen, the ones the shop can offer that hero come first.
 const ANT=Object.keys(IT).filter(i=>IT[i].a), OFFERED=new Set(Object.values(HD).flatMap(h=>h.q));
@@ -188,6 +195,7 @@ addEventListener('keydown',e=>{
   if(st.tab!=='i'||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||!/^[a-z]$/i.test(e.key)||document.querySelector('dialog[open]')||e.target.closest?.('input,select,textarea'))return;
   $('hq').value='';$('hq').focus();
 });
+$('sreplays').textContent=gold(SOUVENIR_STATS.runs);
 $('idate').textContent=`Item numbers count ${gold(ITEM_STATS.runs)} public runs of 30 minutes or more, played ${when()}.`;
 const CK=ITEM_BUILDS.check;$('icheck').textContent=CK.n>=500&&CK.e>CK.c?`Tested on runs that weren't used to choose the build, heroes who ended with three or more of their six won ${CK.e} points more often than runs with similar spending. For each hero's six most common finished items, that figure is ${CK.c}.`:'';
 recipe();

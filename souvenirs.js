@@ -1,0 +1,36 @@
+// Written by tools/souvenirs.py from replays of public runs of 30 minutes or more.
+// n = the hero's runs, b = their win rate, i = [place in the souvenir list, runs that started with it, win rate, edge, clear]
+//   edge = points above b, small samples pulled toward 0, clear = 1 when the edge is larger than chance would explain
+const SOUVENIR_STATS={from:"2026-12-22",to:"2026-12-24",runs:150,heroes:{
+"arc_warden":{"n":15,"b":73.3,"i":[]},
+"axe":{"n":18,"b":61.1,"i":[]},
+"bex":{"n":12,"b":50.0,"i":[]},
+"crystal_maiden":{"n":16,"b":68.8,"i":[]},
+"dark_seer":{"n":16,"b":62.5,"i":[]},
+"dawnbreaker":{"n":14,"b":85.7,"i":[]},
+"dazzle":{"n":16,"b":50.0,"i":[]},
+"gyrocopter":{"n":20,"b":55.0,"i":[]},
+"hoodwink":{"n":21,"b":71.4,"i":[]},
+"invoker":{"n":11,"b":72.7,"i":[]},
+"keeper_of_the_light":{"n":17,"b":58.8,"i":[]},
+"kez":{"n":10,"b":80.0,"i":[]},
+"kunkka":{"n":28,"b":64.3,"i":[]},
+"largo":{"n":13,"b":46.2,"i":[]},
+"legion_commander":{"n":39,"b":66.7,"i":[]},
+"lina":{"n":28,"b":60.7,"i":[]},
+"marci":{"n":8,"b":75.0,"i":[]},
+"mars":{"n":26,"b":69.2,"i":[]},
+"mirana":{"n":15,"b":73.3,"i":[]},
+"muerta":{"n":22,"b":59.1,"i":[]},
+"oracle":{"n":6,"b":83.3,"i":[]},
+"shredder":{"n":28,"b":42.9,"i":[]},
+"snapfire":{"n":27,"b":59.3,"i":[]},
+"sniper":{"n":38,"b":63.2,"i":[]},
+"spirit_breaker":{"n":16,"b":75.0,"i":[]},
+"techies":{"n":12,"b":83.3,"i":[]},
+"troll_warlord":{"n":22,"b":59.1,"i":[]},
+"ursa":{"n":21,"b":66.7,"i":[]},
+"venomancer":{"n":18,"b":72.2,"i":[]},
+"void_spirit":{"n":19,"b":52.6,"i":[]},
+"windrunner":{"n":27,"b":66.7,"i":[]}
+}};
