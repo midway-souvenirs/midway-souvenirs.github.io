@@ -48,7 +48,7 @@ const date=(d,y)=>new Date(d+'T00:00Z').toLocaleDateString('en-GB',{day:'numeric
 const when=()=>{const{from,to}=ITEM_STATS;return from===to?'on '+date(to,1):`from ${date(from)} to ${date(to,1)}`};
 function draw(){
   for(const b of $('pick').querySelectorAll('button'))b.setAttribute('aria-pressed',HEROES[b.dataset.k][0]===st.hero);
-  $('ihero').hidden=$('imid').hidden=!st.hero;$('icols').classList.toggle('nohero',!st.hero);
+  $('ihero').hidden=$('imid').hidden=!st.hero;
   antiques();if(!st.hero)return;
   const h=HS[st.hero],pool=HD[st.hero],by=k=>[...h.i].sort((a,b)=>SORTS[k][1](b)-SORTS[k][1](a)||b[1]-a[1]);
   $('ihn').textContent=nameOf(st.hero);
@@ -79,7 +79,7 @@ function antiques(){
 }
 
 // The recipe, down to the basic parts. On a narrow screen it opens over the page instead of beside it.
-const wide=matchMedia('(min-width:1100px)');
+const wide=matchMedia('(min-width:1200px)');
 function tree(i,seen){
   const [first,...rest]=IT[i].r||[];if(!first||seen.includes(i))return'';
   const other=[...new Set(rest.flatMap(r=>r[0]))].filter(p=>!first[0].includes(p));
