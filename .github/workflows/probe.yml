@@ -7,7 +7,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: python3 probe.py > out.txt 2>&1 || true
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: mvn -q -B package
+      - run: python3 -u probe.py > out.txt 2>&1 || true
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
