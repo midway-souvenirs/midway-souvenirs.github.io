@@ -71,10 +71,22 @@ function draw(){
 
 // Every antique. With a hero chosen, the ones the shop can offer that hero come first.
 const ANT=Object.keys(IT).filter(i=>IT[i].a), OFFERED=new Set(Object.values(HD).flatMap(h=>h.q));
+// Every part an item is built from, at any depth.
+const partsOf=(i,out=new Set())=>{for(const [L] of IT[i].r||[])for(const p of L)if(!out.has(p)){out.add(p);partsOf(p,out)}return out};
+const MADE=Object.fromEntries(ANT.map(i=>[i,[...partsOf(i)]]));
 function antiques(){
+  const typed=$('aq').value,q=flat(typed),words=typed.toLowerCase().split(/[^a-z]+/).filter(Boolean),score=i=>fit([,IT[i].n.replace(/'/g,''),''],q,words);
   const mine=st.hero?new Set(HD[st.hero].q):null,win=st.hero?Object.fromEntries(HS[st.hero].i.map(r=>[r[0],r[2]])):{};
   const sec=(t,L)=>L.length?`<h3>${t}</h3>${L.map(i=>`<button data-item="${i}" aria-pressed="${i===st.item}">${pic(i)}<span>${nm(i)}<small>${gold(IT[i].c)} gold${win[i]?`, ${Math.round(win[i])}% win`:''}</small></span></button>`).join('')}`:'';
   const main=ANT.filter(i=>OFFERED.has(i)),parts=ANT.filter(i=>!OFFERED.has(i));
+  if(q){
+    const hits=ANT.map(i=>[i,score(i)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    // Part names count too, so typing a part shows every antique that needs it.
+    const using=new Map();
+    if(q.length>2)for(const i of ANT)if(!hits.includes(i))for(const p of MADE[i])if(score(p)>1)using.set(p,[...using.get(p)||[],i]);
+    $('alist').innerHTML=sec('Found',hits)+[...using].map(([p,L])=>sec('Made with '+nm(p),L)).join('')||'<p class="no">No antique or part matches that.</p>';
+    return;
+  }
   $('alist').innerHTML=(mine?sec('For '+esc(nameOf(st.hero)),main.filter(i=>mine.has(i)))+sec('For other heroes',main.filter(i=>!mine.has(i))):sec('Finished antiques',main))+sec('Antique parts',parts);
 }
 
@@ -128,6 +140,11 @@ $('pick').onclick=e=>{const b=e.target.closest('button');if(b)choose(HEROES[b.da
 $('isort').onclick=e=>{const b=e.target.closest('button');if(b){st.sort=b.dataset.s;save();draw()}};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t!==st.tab){tab(b.dataset.t,true);scrollTo(0,0)}};
 $('hq').oninput=search;
+$('aq').oninput=()=>{antiques();if(wide.matches)$('ant').scrollTop=0};
+$('aq').onkeydown=e=>{
+  if(e.key==='Enter'){const b=$('aq').value&&$('alist').querySelector('button');if(b){e.preventDefault();b.click()}}
+  else if(e.key==='Escape'){$('aq').value='';antiques()}
+};
 $('ichg').onclick=()=>{$('hq').focus({preventScroll:true});$('tab-i').scrollIntoView({block:'start'})};
 $('hq').onkeydown=e=>{
   if(e.key==='Enter'){const b=search();if(b){e.preventDefault();$('hq').blur();choose(HEROES[b.b.dataset.k][0],true)}}

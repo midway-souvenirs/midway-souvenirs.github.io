@@ -171,7 +171,7 @@ button.tk:hover{background:#e5d0ad}.tk:focus-visible{outline-color:#a51d2e}.base
 @media(max-width:1199px){#rec{display:none}}
 #ant summary{font:400 22px/1.1 Bevan,Rockwell,serif;min-height:44px;display:flex;align-items:center;cursor:pointer}
 @media(max-width:1199px){#ant summary::after{content:"Show";margin-left:auto;font:700 16px "Alegreya Sans",sans-serif;color:var(--mint)}#ant[open] summary::after{content:"Hide"}}
-#alist{display:grid;gap:2px;padding:3px}#alist h3,#rec h3,#rdlg h3{font:800 15px/1.2 "Alegreya Sans",system-ui,sans-serif;color:var(--dim);margin:12px 0 4px;grid-column:1/-1}
+.aqs{position:sticky;top:0;z-index:1;background:var(--bg);padding:3px 3px 6px}#aq{width:100%;max-width:340px}.no{grid-column:1/-1;padding:10px 4px;color:var(--dim)}#alist{display:grid;gap:2px;padding:3px}#alist h3,#rec h3,#rdlg h3{font:800 15px/1.2 "Alegreya Sans",system-ui,sans-serif;color:var(--dim);margin:12px 0 4px;grid-column:1/-1}
 @media(max-width:1199px){#alist{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 #alist button,#rec [data-item],#rdlg [data-item]{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:4px 6px;border-radius:6px;font-weight:700;line-height:1.15}
 #alist button:hover,#rec [data-item]:hover{background:#552030}#alist [aria-pressed=true]{background:var(--bone);color:var(--ink)}#alist [aria-pressed=true] small{color:inherit}
@@ -195,7 +195,7 @@ button.tk:hover{background:#e5d0ad}.tk:focus-visible{outline-color:#a51d2e}.base
 <div class="off-h"><h2 id="ihn"></h2><button class="b" id="ichg">Change hero</button></div><p id="iwhy"></p>
 <div class="cards" id="itop"></div>
 </div>
-<details class="w" id="ant" open><summary>All antiques</summary><div id="alist"></div></details>
+<details class="w" id="ant" open><summary>All antiques</summary><div class="aqs"><input id="aq" type="search" placeholder="Antique or part" aria-label="Search antiques by name or part" autocomplete="off" spellcheck="false" enterkeyhint="search"></div><div id="alist"></div></details>
 <div class="w" id="imid" hidden>
 <div class="ih"><h2>All rated items</h2><div class="seg" id="isort" role="group" aria-label="Sort items by"></div></div>
 <table id="itab"><thead><tr><th scope="col">Item</th><th scope="col">Win rate</th><th scope="col">Points above runs with similar spending</th><th scope="col" class="d">In runs</th></tr></thead><tbody id="irows"></tbody></table>
