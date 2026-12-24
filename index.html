@@ -145,7 +145,7 @@ dialog .hd{display:flex;gap:16px;align-items:center;margin-bottom:14px}dialog h2
 #pick button:hover{background:#5d2433}#pick .dim{opacity:.18}
 #pick [aria-pressed=true]{background:var(--bone);color:var(--ink)}
 #pick .hit{outline:3px solid var(--mint);outline-offset:2px}
-#itab th:nth-child(3){max-width:150px}#ihero{padding-top:30px;scroll-margin-top:0}#ihn{font-size:clamp(30px,5vw,46px)}#iwhy{margin-top:8px;max-width:64ch;font-size:18px}
+.itab th:nth-child(3){max-width:150px}#ihero{padding-top:30px;scroll-margin-top:0}#ihn{font-size:clamp(30px,5vw,46px)}#iwhy{margin-top:8px;max-width:64ch;font-size:18px}
 #dd{margin:14px 0 18px;padding-bottom:14px;border-bottom:2px dashed #c9ab8b;display:grid;gap:8px;font-size:17px}#dlg{max-height:88vh;overflow-y:auto}
 #isix{background:var(--bone);color:var(--ink);border-radius:6px;padding:16px;margin:22px 0 14px}#isix h3{font:400 22px/1.1 Bevan,Rockwell,serif}#isix p{margin:6px 0 12px;font-size:16px}
 .six{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}@container(min-width:540px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}@container(min-width:900px){.six{grid-template-columns:repeat(6,minmax(0,1fr))}}
@@ -158,14 +158,14 @@ dialog .hd{display:flex;gap:16px;align-items:center;margin-bottom:14px}dialog h2
 .tk b.eq{color:#7d5f58}
 .ih{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:34px 0 12px}.ih h2{font-size:26px}
 #isort{flex-wrap:wrap}
-#itab{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
-#itab th,#itab td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-weight:700}
-#itab th:first-child{text-align:left;padding-left:0}#itab thead th{color:var(--dim);font-size:15px;vertical-align:bottom;line-height:1.2}
-#itab thead button{min-height:44px;font-weight:700;text-align:inherit;border-radius:4px}#itab thead button:hover,#itab [aria-sort] button{color:var(--bone)}#itab thead button::after{content:"\2195";margin-left:5px;opacity:.55}#itab [aria-sort=descending] button::after{content:"\25BC";opacity:1;font-size:12px}#itab [aria-sort=ascending] button::after{content:"\25B2";opacity:1;font-size:12px}
-#itab small{display:block;font-size:14px;font-weight:500;color:var(--dim);line-height:1.25}#itab em{font:700 13px/1 "Alegreya Sans",sans-serif;color:var(--ink);background:#e3b04b;border-radius:3px;padding:1px 5px;white-space:nowrap}
+.itab{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
+.itab th,.itab td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-weight:700}
+.itab th:first-child{text-align:left;padding-left:0}.itab thead th{color:var(--dim);font-size:15px;vertical-align:bottom;line-height:1.2}
+.itab thead button{min-height:44px;font-weight:700;text-align:inherit;border-radius:4px}.itab thead button:hover,.itab [aria-sort] button{color:var(--bone)}.itab thead button::after{content:"\2195";margin-left:5px;opacity:.55}.itab [aria-sort=descending] button::after{content:"\25BC";opacity:1;font-size:12px}.itab [aria-sort=ascending] button::after{content:"\25B2";opacity:1;font-size:12px}
+.itab small{display:block;font-size:14px;font-weight:500;color:var(--dim);line-height:1.25}.itab em{font:700 13px/1 "Alegreya Sans",sans-serif;color:var(--ink);background:#e3b04b;border-radius:3px;padding:1px 5px;white-space:nowrap}
 button.tk:hover{background:#e5d0ad}.tk:focus-visible{outline-color:#a51d2e}.base{font-size:15px;padding:8px 4px 0}
-#itab .nm{display:flex;align-items:center;gap:12px;line-height:1.2;width:100%;min-height:44px;font-weight:700}#itab .nm:hover>span{text-decoration:underline;text-underline-offset:3px}#itab .nm small{text-decoration:none;display:block}
-#itab .on th,#itab .on td{background:var(--booth)}
+.itab .nm{display:flex;align-items:center;gap:12px;line-height:1.2;width:100%;min-height:44px;font-weight:700}.itab .nm:hover>span{text-decoration:underline;text-underline-offset:3px}.itab .nm small{text-decoration:none;display:block}
+.itab .on th,.itab .on td{background:var(--booth)}
 #ant,#imid{margin-top:34px}.ih{margin-top:0!important}
 /* Wide screens: antiques on the left edge, recipe on the right edge, the hero in between. */
 @media(min-width:1200px){
@@ -189,9 +189,9 @@ button.tk:hover{background:#e5d0ad}.tk:focus-visible{outline-color:#a51d2e}.base
 #rec ul,#rdlg ul{list-style:none;margin:0;padding:0}#rec ul ul,#rdlg ul ul{margin-left:22px;padding-left:8px;border-left:2px solid var(--line)}.sc{padding:6px;font-weight:700;line-height:1.15}
 #rec em,#rdlg em{font:700 13px/1 "Alegreya Sans",sans-serif;color:var(--ink);background:#e3b04b;border-radius:3px;padding:1px 5px}
 #rdlg{max-height:88vh;overflow-y:auto}#rdlg small,#rdlg h3{color:#6d4a43}#rdlg .bk{color:#a51d2e}#rdlg ul ul{border-color:#c9ab8b}#rdlg [data-item]:hover{background:#e5d0ad}#rdlg .act{margin-top:16px}
-#itab .up{color:var(--mint)}#itab .dn{color:#ff9a8c}#itab .eq{color:var(--dim)}#itab .m{display:none}
-@media(max-width:620px){#itab .d{display:none}#itab .m{display:inline}#itab th,#itab td{padding-inline:6px}.it{width:44px}.seg#isort button{padding:8px 10px}}
-#ifew{margin-top:16px;color:var(--dim);max-width:80ch}
+.itab .up{color:var(--mint)}.itab .dn{color:#ff9a8c}.itab .eq{color:var(--dim)}.itab .m{display:none}
+@media(max-width:620px){.itab .d{display:none}.itab .m{display:inline}.itab th,.itab td{padding-inline:6px}.it{width:44px}.seg#isort button{padding:8px 10px}}
+#ilist button{font:400 20px/1.1 Bevan,Rockwell,serif;padding:10px 16px}.nodata td{color:var(--dim);font-weight:500!important}.nodata .ic{opacity:.6}#itop .all{min-height:44px;padding:4px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#a51d2e}#ifew,#snote{margin-top:16px;color:var(--dim);max-width:80ch}
 </style>
 <main id="tab-i" hidden><div id="igrid">
 <section class="booth"><div class="w hpick">
@@ -205,15 +205,21 @@ button.tk:hover{background:#e5d0ad}.tk:focus-visible{outline-color:#a51d2e}.base
 </div>
 <details class="w" id="ant" open><summary>All antiques</summary><div class="aqs"><input id="aq" type="search" placeholder="Antique or part" aria-label="Search antiques by name or part" autocomplete="off" spellcheck="false" enterkeyhint="search"></div><div id="alist"></div></details>
 <div class="w" id="imid" hidden>
-<div class="ih"><h2>All rated items</h2><div class="seg" id="isort" role="group" aria-label="Sort items by"></div></div>
-<table id="itab"><thead><tr><th scope="col"><button data-s="a">Item</button></th><th scope="col"><button data-s="w">Win rate</button></th><th scope="col"><button data-s="e">Points above runs with similar spending</button></th><th scope="col" class="d"><button data-s="n">In runs</button></th></tr></thead><tbody id="irows"></tbody></table>
+<div class="ih"><div class="seg" id="ilist" role="group" aria-label="What to list"><button data-list="i">Items</button><button data-list="s">Souvenirs</button></div><div class="seg" id="isort" role="group" aria-label="Sort items by"></div></div>
+<div id="ilisti">
+<table class="itab" id="itab"><thead><tr><th scope="col"><button data-s="a">Item</button></th><th scope="col"><button data-s="w">Win rate</button></th><th scope="col"><button data-s="e">Points above runs with similar spending</button></th><th scope="col" class="d"><button data-s="n">In runs</button></th></tr></thead><tbody id="irows"></tbody></table>
 <p id="ifew"></p>
+</div>
+<div id="ilists" hidden>
+<table class="itab" id="stab"><thead><tr><th scope="col"><button data-s="a">Souvenir</button></th><th scope="col"><button data-s="w">Win rate</button></th><th scope="col"><button data-s="e">Points above the hero's average</button></th><th scope="col" class="d"><button data-s="n">Runs</button></th></tr></thead><tbody id="srows"></tbody></table>
+<p id="snote"></p>
+</div>
 </div>
 <aside id="rec" aria-live="polite"></aside>
 <dialog id="rdlg" aria-label="Recipe"><div id="rbody"></div><div class="act"><button class="b" data-close>Close</button></div></dialog>
 <footer class="w"><p><b>How to read this.</b> Expensive items have high win rates partly because winning teams have more gold. "Points above runs with similar spending" corrects for that: +5 means the hero won 5 percentage points more often with the item than in runs where the hero's items cost about the same in total. Small samples are pulled toward zero, and "Could be luck" means the gap is too small to trust. These are patterns, not proof that an item or souvenir causes wins.</p>
 <p style="margin-top:10px"><b>About the six-item builds.</b> Hardly any two runs end with the same six items, so each build is put together, not copied from a winning run. It takes the finished items with the most points above runs with similar spending, with one pair of boots, and only pairs that at least 10 runs held together. <span id="icheck"></span></p>
-<p style="margin-top:10px"><span id="idate"></span> All difficulties are mixed, because the match data doesn't show difficulty. It comes from the Steam Web API, and the runs of 12 December 2026 were collected by <a href="https://github.com/qiwiqiki/midway-stats-collector" style="color:inherit">MidwayWiki</a>. Public match data doesn't include souvenirs, so those win rates come from <a href="https://midwaystats.com" style="color:inherit">midwaystats.com</a>, read between 19 and 24 December 2026. They cover each hero's eight most-picked starting souvenirs. Prices and recipes are from the game files of 22 December 2026, before shop discounts. Unofficial fan tool, not affiliated with Valve. Dota 2 names and images belong to Valve Corporation.</p></footer>
+<p style="margin-top:10px"><span id="idate"></span> All difficulties are mixed, because the match data doesn't show difficulty. It comes from the Steam Web API, and the runs of 12 December 2026 were collected by <a href="https://github.com/qiwiqiki/midway-stats-collector" style="color:inherit">MidwayWiki</a>. Public match data doesn't include souvenirs, so those win rates come from <a href="https://midwaystats.com" style="color:inherit">midwaystats.com</a>, read between 19 and 24 December 2026. They cover each hero's eight most-picked starting souvenirs. Others come from <a href="https://www.youtube.com/watch?v=VjzXnWd2TuE" style="color:inherit">TheWonderCow's</a> cheat sheets of 19 December 2026, which count runs of any length. Prices and recipes are from the game files of 22 December 2026, before shop discounts. Unofficial fan tool, not affiliated with Valve. Dota 2 names and images belong to Valve Corporation.</p></footer>
 </div></main>
 <dialog id="dlg" aria-labelledby="dn"><div class="hd"><span class="ic" id="di" style="--s:76px"></span><div><h2 id="dn"></h2><p id="dk"></p></div></div><div id="dd"></div><p><b id="dw"></b></p><div id="dh"></div><div class="act"><button class="b go" id="dt"></button><button class="b" id="dx">Close</button></div></dialog>
 <dialog id="imp" aria-labelledby="ih"><h2 id="ih">Import a screenshot</h2><div id="ib" aria-live="polite"></div><input type="file" id="if" accept="image/*" multiple hidden><div class="act"><button class="b go" id="ia" hidden></button><button class="b go" id="ip">Choose screenshot</button><button class="b" id="ix">Cancel</button></div></dialog>
@@ -442,6 +448,7 @@ const H=[["Arc Warden",0,[131,125,111,105],[37,47,29,50,56,102,31,116,78,36,55,2
 ["Void Spirit",0,[123,162,161,104],[29,57,18,97,116,99,54,55,56,33,36,2],[76,38,88,103,24,1,90,52,87,25,45,49,48,21,102,40,181,98]],
 ["Windranger",0,[172,109,7,70],[29,78,47,50,56,49,31,116,59,52,15,88],[76,38,1,90,26,140,101,40,25,87,81,102,55,22,98,99]]];
 globalThis.SOUVENIR_NAMES=S.map(s=>s[1]);
+globalThis.SOUVENIR_POOLS=Object.fromEntries(H.map(h=>[h[0],h.slice(2,5)]));
 const $=i=>document.getElementById(i), KEY='midway-souvenir-tracker';
 const POOL=['Exclusive','Shared','Flex'];
 let ls={}; try{ls=JSON.parse(localStorage.getItem(KEY))||{}}catch{}

@@ -10,9 +10,9 @@ const SORTS={e:['Best for the gold',r=>r[3]],w:['Win rate',r=>r[2]],n:['Most bou
 const NAMES=Object.keys(IT).sort((a,b)=>IT[a].n.localeCompare(IT[b].n));
 // Sorts that only have a column header. flip reverses the table after a second click on the same header.
 const COLUMNS={...SORTS,a:['Name',r=>-NAMES.indexOf(r[0])]};
-const st={hero:'',sort:'e',flip:false,tab:'s',item:'',trail:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY))||{};if(HD[s.hero])st.hero=s.hero;if(COLUMNS[s.sort]){st.sort=s.sort;st.flip=!!s.flip}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({hero:st.hero,sort:st.sort,flip:st.flip}))}catch{}};
+const st={hero:'',sort:'e',flip:false,list:'i',ssort:'e',sflip:false,tab:'s',item:'',trail:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY))||{};if(HD[s.hero])st.hero=s.hero;if(COLUMNS[s.sort]){st.sort=s.sort;st.flip=!!s.flip}if(s.list==='s')st.list='s'}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({hero:st.hero,sort:st.sort,flip:st.flip,list:st.list}))}catch{}};
 const esc=s=>s.replace(/&/g,'&amp;'), slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-');
 const nameOf=k=>HEROES.find(h=>h[0]===k)[1];
 const face=k=>`<span class="face" style="--x:${k%8/7*100}%;--y:${(k/8|0)/3*100}%"></span>`;
@@ -61,11 +61,13 @@ function draw(){
   $('isix').innerHTML=`<h3>Best six-item build</h3><p>Finished items that did best for the gold and that players really held together, with their points above runs of similar spending. ${gold(six.reduce((t,i)=>t+IT[i].c,0))} gold in total.</p><div class="six">${six.map(i=>`<button data-item="${i}">${pic(i)}<span>${nm(i)}<small>${gold(IT[i].c)} gold</small></span>${i in E?`<b>${pts(E[i])}</b>`:''}</button>`).join('')}</div>${spare.length?`<div class="spare"><span>If the shop doesn't offer one:</span>${spare.map(i=>`<button data-item="${i}">${pic(i)}<span>${nm(i)}</span></button>`).join('')}</div>`:''}`;
   const card=(t,sub,rows)=>`<article class="card"><header><h3>${t}</h3><small>${sub}</small></header>${rows||'<p class="none">Nothing to show for this hero yet.</p>'}</article>`;
   const list=(L,v,luck)=>L.map(r=>`<button class="tk" data-item="${r[0]}">${pic(r[0])}<span>${nm(r[0])}<small>${gold(IT[r[0]].c)} gold${luck&&!r[4]?', could be luck':''}</small></span><b${luck&&!r[4]?' class="eq"':''}>${v(r)}</b></button>`).join('');
-  const sv=SV[st.hero];
-  $('itop').innerHTML=card('Best souvenirs to start with',sv?'Win rate of runs that started with it':'',sv?sv.i.slice(0,4).map(([i,n,w,e,c])=>`<button class="tk" data-sv="${i}"><span class="ic" style="--s:44px;--x:${i%12/11*100}%;--y:${(i/12|0)/15*100}%"></span><span>${SOUVENIR_NAMES[i]}<small>${gold(n)} runs${c&&e>0?'':', could be luck'}</small></span><b${c&&e>0?'':' class="eq"'}>${w.toFixed(1)}%</b></button>`).join('')+`<p class="base">Click one to see what it does. This hero's average in that data is ${sv.b}%.</p>`:`<p class="none">No souvenir win rates for ${esc(nameOf(st.hero))} yet.</p>`)
+  // The souvenir card uses the runs of 30 minutes or more. A few heroes only have the other source.
+  const sv=SV[st.hero],long=sv.i.length>0,top=long?sv.i:sv.x;
+  $('itop').innerHTML=card('Best souvenirs to start with',long?'Win rate of runs that started with it':'Win rate of runs of any length that started with it',top.slice(0,4).map(([i,n,w,e,c])=>`<button class="tk" data-sv="${i}"><span class="ic" style="--s:44px;--x:${i%12/11*100}%;--y:${(i/12|0)/15*100}%"></span><span>${SOUVENIR_NAMES[i]}<small>${gold(n)} runs${c&&e>0?'':', could be luck'}</small></span><b${c&&e>0?'':' class="eq"'}>${w.toFixed(1)}%</b></button>`).join('')+`<p class="base">Click one to see what it does. This hero's average in that data is ${long?sv.b:sv.xb}%.</p><button class="all" data-list="s">See every souvenir</button>`)
     +card('Best items for the gold','Points above runs that spent about the same',list(by('e').filter(r=>r[3]>0).sort((a,b)=>b[4]-a[4]).slice(0,4),r=>pts(r[3]),true))
     +card('Highest win rate items','Win rate of runs that ended with it',list(by('w').slice(0,4),r=>r[2].toFixed(1)+'%'))
     +card('Most bought items','Share of runs that ended with it',list(by('n').slice(0,4),r=>Math.round(r[1]/h.n*100)+'%'));
+  souvenirs();
   for(const b of $('isort').children)b.setAttribute('aria-pressed',b.dataset.s===st.sort&&!st.flip);
   // Names go up from A, the numbers go down from the best.
   for(const b of $('itab').tHead.querySelectorAll('button'))b.dataset.s===st.sort?b.parentNode.setAttribute('aria-sort',(st.sort==='a')!==st.flip?'ascending':'descending'):b.parentNode.removeAttribute('aria-sort');
@@ -76,6 +78,23 @@ function draw(){
   const rated=new Set(h.i.map(r=>r[0])),few=[...pool.p,...pool.q].filter(i=>!rated.has(i));
   $('ifew').hidden=!few.length;$('ifew').innerHTML=`<b>Too few runs to rate:</b> ${few.map(nm).join(', ')}. The shop can offer these to ${esc(nameOf(st.hero))}, but fewer than 60 of these runs ended with each one.`;
 }
+
+// Every souvenir the hero can be offered. Those without a win rate always come last.
+const SCOLS={a:r=>-ORDER.indexOf(r.i),w:r=>r.w,e:r=>r.e,n:r=>r.n}, ORDER=SOUVENIR_NAMES.map((_,i)=>i).sort((a,b)=>SOUVENIR_NAMES[a].localeCompare(SOUVENIR_NAMES[b]));
+function souvenirs(){
+  for(const b of $('ilist').children)b.setAttribute('aria-pressed',b.dataset.list===st.list);
+  $('ilisti').hidden=$('isort').hidden=st.list!=='i';$('ilists').hidden=st.list!=='s';
+  const sv=SV[st.hero],[own,...shared]=SOUVENIR_POOLS[nameOf(st.hero)],found=new Map();
+  for(const [L,long] of [[sv.i,true],[sv.x,false]])for(const [i,n,w,e,c] of L)found.set(i,{i,n,w,e,c,long});
+  const rows=[...own,...shared.flat()].map(i=>found.get(i)||{i}),f=SCOLS[st.ssort],name=SCOLS.a;
+  rows.sort((a,b)=>(b.n>0)-(a.n>0)||(a.n?(f(b)-f(a))*(st.sflip?-1:1):0)||name(b)-name(a));
+  for(const b of $('stab').tHead.querySelectorAll('button'))b.dataset.s===st.ssort?b.parentNode.setAttribute('aria-sort',(st.ssort==='a')!==st.sflip?'ascending':'descending'):b.parentNode.removeAttribute('aria-sort');
+  $('srows').innerHTML=rows.map(({i,n,w,e,c,long})=>`<tr${n?'':' class="nodata"'}><th scope="row"><button class="nm" data-sv="${i}"><span class="ic" style="--s:44px;--x:${i%12/11*100}%;--y:${(i/12|0)/15*100}%"></span><span>${SOUVENIR_NAMES[i]}<small>${own.includes(i)?`Only for ${esc(nameOf(st.hero))}`:'Shared'}${n?`<span class="m">, ${gold(n)} runs</span>`:''}</small></span></button></th>${n
+    ?`<td>${long?w.toFixed(1):w}%<small>${long?'30+ min runs':'All runs'}</small></td><td class="${c?e>0?'up':'dn':'eq'}">${pts(e)}<small>${c?e>0?'Better':'Worse':'Could be luck'}</small></td><td class="d">${gold(n)}</td>`
+    :'<td colspan="3">No win rate yet</td>'}</tr>`).join('');
+  $('snote').textContent=`${found.size} of the ${rows.length} souvenirs ${nameOf(st.hero)} can be offered have a win rate. ${long30(sv)}`;
+}
+const long30=sv=>(sv.i.length?`"30+ min runs" leaves out early losses, so those win rates are higher: this hero's average is ${sv.b}% there and ${sv.xb}% in all runs. `:`This hero's average in all runs is ${sv.xb}%. `)+'Compare souvenirs by the points above that average.';
 
 // Every antique. With a hero chosen, the ones the shop can offer that hero come first.
 const ANT=Object.keys(IT).filter(i=>IT[i].a), OFFERED=new Set(Object.values(HD).flatMap(h=>h.q));
@@ -146,6 +165,9 @@ $('pick').innerHTML=ATTRS.map(([a,t])=>`<div role="group" aria-label="${t}"><h3 
 $('isort').innerHTML=Object.entries(SORTS).map(([k,[t]])=>`<button data-s="${k}">${t}</button>`).join('');
 $('pick').onclick=e=>{const b=e.target.closest('button');if(b)choose(HEROES[b.dataset.k][0],true)};
 $('isort').onclick=e=>{const b=e.target.closest('button');if(b){st.sort=b.dataset.s;st.flip=false;save();draw()}};
+$('stab').tHead.onclick=e=>{const b=e.target.closest('button');if(b){st.sflip=b.dataset.s===st.ssort&&!st.sflip;st.ssort=b.dataset.s;souvenirs()}};
+$('ihero').addEventListener('click',e=>{if(e.target.closest('[data-list]')){st.list='s';save();souvenirs();$('imid').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+$('ilist').onclick=e=>{const b=e.target.closest('button');if(b){st.list=b.dataset.list;save();souvenirs()}};
 $('itab').tHead.onclick=e=>{const b=e.target.closest('button');if(b){st.flip=b.dataset.s===st.sort&&!st.flip;st.sort=b.dataset.s;save();draw()}};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t!==st.tab){tab(b.dataset.t,true);scrollTo(0,0)}};
 // The souvenir window lists heroes. From this tab, choosing one shows that hero's items.
